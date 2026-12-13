@@ -1,605 +1,525 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>wangjueju · 开发者档案</title>
-<meta name="description" content="DiVo Gen²AI — Understanding is All You Need. 五层能力架构 / Five-layer capability architecture.">
-<link rel="canonical" href="https://dev.wangjueju.cn/">
-<meta property="og:title" content="wangjueju · 开发者档案">
-<meta property="og:description" content="DiVo Gen²AI — Understanding is All You Need. 五层能力架构 / Five-layer capability architecture.">
-<meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/style.css">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiVo Gen²AI · Understanding is All You Need</title>
+    <meta name="description" content="Understanding is All You Need. DiVo Computing（砥尚计算）——分布式、有德性的计算体系，驱动理解的持续深化。Gen²AI = Genetic × Generative AI.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: '#0a1128',
+                        primary: '#2563eb',
+                        accent: '#f59e0b',
+                        'neon-blue': '#60a5fa',
+                        deepblue: '#1e3a5f',
+                        cyan: '#00d4ff',
+                        purple: '#c084fc',
+                        gold: '#ffcc00',
+                        neon: '#00ff96',
+                    },
+                    fontFamily: {
+                        display: ['"Noto Serif SC"', 'serif'],
+                        serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+        html { scroll-behavior: smooth; }
+        /* Scroll reveal */
+        .reveal-on-scroll { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+        /* Glass card */
+        .glass-card { background: rgba(255,255,255,0.03); backdrop-filter: blur(8px); }
+        /* Grid pattern */
+        .grid-pattern { background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 50px 50px; }
+    </style>
 </head>
-<body>
-<header class="site-header">
-<div class="container header-inner">
-<a class="brand" href="/">wangjueju<span class="brand-dot">·</span>dev</a>
-<nav class="site-nav"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/preface.html">总序</a><a class="nav-link" href="https://wangjueju.cn">主站</a><a class="nav-link" href="https://github.com/sealionking">GitHub</a><a class="nav-lang" href="/en/" lang="en">English</a></nav>
-</div>
-</header>
-<main class="container">
+<body class="bg-[#1a1a2e] text-white antialiased">
 
-<section class="hero">
-<h1>wangjueju</h1>
-<p class="hero-tagline">开发者档案 · DiVo Gen²AI</p>
-<p class="hero-motto">Understanding is All You Need</p>
-<p class="hero-brand">DiVo Gen²AI — Genetic × Generative AI</p>
-<p class="hero-links">
-<a href="mailto:juejuwang@gmail.com">juejuwang@gmail.com</a>
-<a href="https://github.com/sealionking">GitHub</a>
-<a href="https://wangjueju.cn">wangjueju.cn</a>
-</p>
-</section>
+    <!-- ═══ Header Nav ═══ -->
+    <header class="sticky top-0 z-50 bg-[#0a1630]/95 backdrop-blur-md border-b border-deepblue/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="no-underline">
+                    <div class="font-display text-white font-black text-xl lg:text-2xl tracking-wider hover:text-accent transition-colors">
+                        DiVo Gen²AI
+                    </div>
+                </a>
+                <nav class="flex items-center gap-3 lg:gap-6">
+                    <a href="/preface.html" class="text-xs lg:text-sm tracking-tighter font-black text-white/60 hover:text-accent transition-colors uppercase no-underline">总序</a>
+                    <a href="https://wangjueju.cn/zh-hans/blog" class="text-xs lg:text-sm tracking-tighter font-black text-white/60 hover:text-accent transition-colors uppercase no-underline">Blog</a>
+                    <a href="https://wangjueju.cn/zh-hans/understandingisallyouneed" class="text-xs lg:text-sm tracking-tighter font-black text-white/60 hover:text-accent transition-colors uppercase no-underline">三部曲</a>
+                    <a href="https://github.com/sealionking/wangjuejudotcngen2ai" target="_blank" class="text-xs lg:text-sm tracking-tighter font-black text-white/60 hover:text-accent transition-colors uppercase no-underline">Gen²AI</a>
+                    <a href="https://github.com/sealionking/divola-pub" target="_blank" class="text-xs lg:text-sm tracking-tighter font-black text-white/60 hover:text-accent transition-colors uppercase no-underline">DiVoLa-Pub</a>
+                </nav>
+            </div>
+        </div>
+    </header>
 
-<section class="fields">
-<h2>领域</h2>
-<div class="field-chips"><span class="field-chip">芯片与 EDA <span class="chip-count">3</span></span><span class="field-chip">生物计算管线 <span class="chip-count">8</span></span><span class="field-chip">基因组与育种 <span class="chip-count">2</span></span><span class="field-chip">虚拟细胞与胚胎 <span class="chip-count">2</span></span><span class="field-chip">AI 模型与训练 <span class="chip-count">5</span></span><span class="field-chip">Agent 与自动化 <span class="chip-count">12</span></span><span class="field-chip">Web 与数字产品 <span class="chip-count">15</span></span><span class="field-chip">数据与检索基础设施 <span class="chip-count">7</span></span><span class="field-chip">机器人与仿真 <span class="chip-count">2</span></span><span class="field-chip">生活与社区 <span class="chip-count">2</span></span></div>
-<p class="sponsor-legend">标注〔寻求赞助〕的项目，欢迎资金、算力或合作形态的支持——直接来信谈。</p>
-</section>
+    <!-- ═══ Section 1: Hero ═══ -->
+    <section class="relative pt-20 pb-16 md:pb-32 px-6 overflow-hidden bg-gradient-to-b from-[#0a1128] via-[#1a1a2e] to-[#1a1a2e]">
+        <div class="absolute inset-0">
+            <img src="https://wangjueju.cn/sites/default/files/2025-10/everest-measurement-memorial.jpg" alt="背景" class="object-cover opacity-40 w-full h-full absolute inset-0" />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0a1128]/80 via-[#0a1128]/50 to-[#0a1128]/80"></div>
+        </div>
+        <div class="absolute inset-0 grid-pattern opacity-10"></div>
+        <div class="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full bg-deepblue/10 blur-[150px]"></div>
+        <div class="absolute -bottom-24 -right-24 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[150px]"></div>
 
-<div class="page-title-row"><h2 class="page-section-title">五层能力架构</h2></div>
+        <div class="relative w-full mx-auto max-w-4xl text-center">
+            <div class="relative inline-block mb-8">
+                <div class="absolute -inset-16 opacity-15 blur-[120px] rounded-full" style="background-color: #1e3a5f;"></div>
+                <div class="absolute inset-[-20px] border border-white/5 rounded-full animate-spin-slow pointer-events-none"></div>
+                <div class="absolute inset-[-40px] border border-white/5 rounded-full animate-spin-slow pointer-events-none" style="animation-direction: reverse; animation-duration: 15s;"></div>
+                <div class="relative">
+                    <h1 class="font-display text-4xl md:text-7xl font-bold mb-4 text-white leading-tight">
+                        Understanding<br />
+                        is All You Need
+                    </h1>
+                    <h2 class="text-lg md:text-2xl font-light text-gray-300 mb-4 font-display tracking-wide">
+                        DiVo Gen²AI · 砥尚计算
+                    </h2>
+                    <p class="text-sm text-white/50 font-mono max-w-xl mx-auto">
+                        Genetic × Generative AI — 分布式、有德性的计算体系，驱动理解的持续深化
+                    </p>
+                </div>
+            </div>
 
-<section class="layer-section" id="layer-l1-chip" style="--layer-color:#14518C">
-<h2 class="layer-title">L1 · 芯片与计算架构</h2>
-<p class="layer-role">为计算生物学设计领域专用处理器——从指令集到综合验证的完整芯片工程</p>
-<div class="card-grid">
-<a class="project-card" href="/projects/rvdon/">
-<div class="card-head"><span class="card-name">RVDon</span><span class="sponsor-badge" title="开源组件已完成，寻求 FPGA 实物验证与流片的资金支持。">◈ 寻求赞助</span></div>
-<p class="card-one-liner">RISC-V 领域专用开放节点——为 AlphaFold3 / Protenix Pairformer 做硬件加速的 GPGPU 扩展</p>
-<div class="card-meta">
-<span class="field-tag">芯片与 EDA</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+            <div class="flex flex-wrap gap-3 justify-center mt-8">
+                <a href="#mission" class="inline-flex items-center gap-1.5 text-xs font-bold px-5 py-2.5 rounded-lg bg-deepblue text-white hover:bg-deepblue/80 transition-colors no-underline shadow-md">
+                    使命 →
+                </a>
+                <a href="https://wangjueju.cn/gen2ai" class="inline-flex items-center gap-1.5 text-xs font-bold px-5 py-2.5 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors no-underline">
+                    进入 Gen²AI
+                </a>
+                <a href="https://wangjueju.cn/gen2ai/admissions/c-users" class="inline-flex items-center gap-1.5 text-xs font-bold px-5 py-2.5 rounded-lg bg-white/5 text-white/70 hover:bg-white/10 transition-colors no-underline">
+                    四维一体数字孪生
+                </a>
+            </div>
+        </div>
+    </section>
 
-<a class="project-card" href="/projects/dna-squarewave-encoding/">
-<div class="card-head"><span class="card-name">0A4 方波碱基编码</span></div>
-<p class="card-one-liner">IUPAC 碱基 → 方波 → XNOR + POPCOUNT——matmul-free 基因组计算原语</p>
-<div class="card-meta">
-<span class="field-tag">芯片与 EDA</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+    <!-- ═══ Section 2: 使命 ═══ -->
+    <section id="mission" class="relative py-16 sm:py-24 px-4 sm:px-6 overflow-hidden bg-[#1a1a2e]">
+        <div class="absolute inset-0 grid-pattern opacity-5"></div>
+        <div class="absolute top-0 right-0 w-[300px] h-[300px] rounded-full blur-[120px] opacity-10" style="background: 'radial-gradient(circle, #1e3a5f, transparent)'"></div>
 
-<a class="project-card" href="/projects/baidu-paddle-adaptation/">
-<div class="card-head"><span class="card-name">百度飞桨生态适配</span></div>
-<p class="card-one-liner">四层生物计算能力 × PaddleHelix / 昆仑芯 XPU / 星河社区 AI Studio 的生态对接</p>
-<div class="card-meta">
-<span class="field-tag">芯片与 EDA</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
-</div>
-</section>
+        <div class="relative max-w-3xl mx-auto text-center">
+            <p class="text-xs font-mono text-white/40 mb-6 tracking-widest uppercase">MISSION</p>
+            <h2 class="text-3xl sm:text-5xl font-black text-white mb-4 leading-tight">
+                Understanding is All You Need.
+            </h2>
+            <p class="text-base sm:text-lg text-white/60 leading-relaxed max-w-xl mx-auto">
+                帮助人类以科学的方式理解世界与自身，是我们全部的使命。
+            </p>
 
-<section class="layer-section" id="layer-infra" style="--layer-color:#C0392B">
-<h2 class="layer-title">INFRA · 基础设施</h2>
-<p class="layer-role">推理引擎、检索、算力调度——芯片能力的出口，模型能力的地基</p>
-<div class="card-grid">
-<a class="project-card" href="/projects/instabox-fleet/">
-<div class="card-head"><span class="card-name">Instabox 算力舰队</span></div>
-<p class="card-one-liner">9 台美西边缘算力节点 + Tailscale 组网 + 公网 https 发布端口的分布式工具服务底座</p>
-<div class="card-meta">
-<span class="field-tag">数据与检索基础设施</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+            <div class="w-16 h-[1px] mx-auto bg-white/20 my-10"></div>
 
-<a class="project-card" href="/projects/divo-ai-api-service/">
-<div class="card-head"><span class="card-name">分布式 LLM API 网关</span></div>
-<p class="card-one-liner">New API 多节点分布式 LLM 网关——统一鉴权、渠道冗余、会话记录与成本归集</p>
-<div class="card-meta">
-<span class="field-tag">数据与检索基础设施</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="glass-card rounded-lg p-5 border border-white/5">
+                    <div class="text-xs font-mono text-deepblue mb-2">理解世界</div>
+                    <p class="text-sm text-white/50 leading-relaxed">从基因组到蛋白质结构，从肿瘤突变到药物设计——用计算让复杂变得可理解。</p>
+                </div>
+                <div class="glass-card rounded-lg p-5 border border-white/5">
+                    <div class="text-xs font-mono text-deepblue mb-2">理解自身</div>
+                    <p class="text-sm text-white/50 leading-relaxed">每个人都是独特的——基因、免疫、代谢。真正的理解必须个体化，而非模板化。</p>
+                </div>
+                <div class="glass-card rounded-lg p-5 border border-white/5">
+                    <div class="text-xs font-mono text-deepblue mb-2">理解即赋能</div>
+                    <p class="text-sm text-white/50 leading-relaxed">理解不是为了控制，是为了选择。让个体在科学理解的基础上做出更好的生命决策。</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<a class="project-card" href="/projects/independentmcps/">
-<div class="card-head"><span class="card-name">独立 MCP Server 集</span></div>
-<p class="card-one-liner">28 个遵循「1 Agent : 1 MCP : N A2A」的独立 MCP 工具仓（Streamable HTTP）</p>
-<div class="card-meta">
-<span class="field-tag">数据与检索基础设施</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+    <!-- ═══ Section 3: 方法 ═══ -->
+    <section id="method" class="relative py-16 sm:py-24 px-4 sm:px-6 overflow-hidden bg-[#1a1a2e]">
+        <div class="absolute inset-0 grid-pattern opacity-5"></div>
+        <div class="absolute bottom-0 left-0 w-[250px] h-[250px] rounded-full blur-[100px] opacity-8" style="background: 'radial-gradient(circle, #00d4ff, transparent)'"></div>
 
-<a class="project-card" href="/projects/divo-hybrid-search/">
-<div class="card-head"><span class="card-name">DiVo Hybrid Search</span></div>
-<p class="card-one-liner">OpenSearch + BGE-M3 的统一混合检索服务（4 surface / 4 表面架构）</p>
-<div class="card-meta">
-<span class="field-tag">数据与检索基础设施</span>
-<span class="status st-maintained">● 维护中</span>
-</div>
-</a>
+        <div class="relative max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <p class="text-xs font-mono text-white/40 mb-4 tracking-widest uppercase">METHOD</p>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mb-2">
+                    DiVo Computing · 砥尚计算
+                </h2>
+                <p class="text-sm text-white/50">Distributed Virtuous Computing — 分布式、有德性的计算体系</p>
+            </div>
 
-<a class="project-card" href="/projects/divo-opensearch-code-rag/">
-<div class="card-head"><span class="card-name">代码向量库</span></div>
-<p class="card-one-liner">per-repo 代码向量嵌入：BGE-M3 + 符号级 chunking + 摄入/查询/快照</p>
-<div class="card-meta">
-<span class="field-tag">数据与检索基础设施</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+            <!-- Spiral visualization -->
+            <div class="glass-card rounded-2xl p-6 border border-deepblue/20 bg-deepblue/[0.04] mb-6">
+                <h3 class="font-bold text-sm text-cyan mb-3">Agentic Computing 的螺旋</h3>
+                <div class="flex items-center justify-center gap-1 sm:gap-2 text-sm font-mono py-4">
+                    <span class="text-white/40">信息</span>
+                    <span class="text-cyan">→</span>
+                    <span class="text-white font-bold">数据化</span>
+                    <span class="text-cyan">→</span>
+                    <span class="text-white/40">计算</span>
+                    <span class="text-cyan">→</span>
+                    <span class="text-white font-bold">数据再信息化</span>
+                    <span class="text-cyan">→↑</span>
+                    <span class="text-white/60">理解的持续深化</span>
+                </div>
+                <p class="text-xs text-white/50 leading-relaxed">
+                    不是单次计算，而是<strong class="text-white">螺旋上升</strong>——信息数据化后进入计算，计算产出的数据再交付给人类时就是信息的载体，信息驱动更深的理解，更深的理解触发更精准的计算。DiVo Computing 是这个螺旋的工程化载体。
+                </p>
+            </div>
 
-<a class="project-card" href="/projects/divo-timesfm-base/">
-<div class="card-head"><span class="card-name">TimesFM 时序预测服务</span></div>
-<p class="card-one-liner">Google TimesFM（ICML 2024）的服务化封装——任意规律波动数值的零样本预测</p>
-<div class="card-meta">
-<span class="field-tag">AI 模型与训练</span>
-<span class="status st-maintained">● 维护中</span>
-</div>
-</a>
-</div>
-</section>
+            <!-- Two pillars -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="glass-card rounded-lg p-5 border border-white/5">
+                    <h3 class="font-bold text-sm text-white mb-2">分布式 · Distributed</h3>
+                    <p class="text-sm text-white/50 leading-relaxed">对抗结构刚性。单体算力有限、单点逻辑有偏——分布式体系让不同模型、不同工具、不同视角交叉验证，可靠性数量级提升。</p>
+                </div>
+                <div class="glass-card rounded-lg p-5 border border-white/5">
+                    <h3 class="font-bold text-sm text-white mb-2">有德性 · Virtuous</h3>
+                    <p class="text-sm text-white/50 leading-relaxed">约束工具向善。计算不是目的，理解才是。我们拒绝制造 F_damage——不让技术成为伤害的放大器，让计算回归提升理解这一根本目的。</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<section class="layer-section" id="layer-l2-model" style="--layer-color:#1E8449">
-<h2 class="layer-title">L2 · 模型与训练</h2>
-<p class="layer-role">自研与微调的生物模型、生成模型与 LLM 训练底座</p>
-<div class="card-grid">
-<a class="project-card" href="/projects/bio-folding-core/">
-<div class="card-head"><span class="card-name">生物折叠计算核心</span><span class="sponsor-badge" title="折叠计算吃 GPU——寻求算力支持以扩大验证规模。">◈ 寻求赞助</span></div>
-<p class="card-one-liner">boltzgen 预测与反向折叠框架，肽段 / 锌指靶向设计实例与训练验证集</p>
-<div class="card-meta">
-<span class="field-tag">生物计算管线</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+    <!-- ═══ Section 4: 四层业务能力架构 ═══ -->
+    <section id="architecture" class="relative py-16 sm:py-24 px-4 sm:px-6 overflow-hidden bg-[#1a1a2e]">
+        <div class="absolute inset-0 grid-pattern opacity-5"></div>
+        <div class="absolute top-1/3 left-0 w-[250px] h-[250px] rounded-full blur-[100px] opacity-8" style="background: 'radial-gradient(circle, #00d4ff, transparent)'"></div>
 
-<a class="project-card" href="/projects/divo-dsrd/">
-<div class="card-head"><span class="card-name">LLM 训练底座</span></div>
-<p class="card-one-liner">剪枝 → 蒸馏 → 后训练的 LLM 训练与微调底座</p>
-<div class="card-meta">
-<span class="field-tag">AI 模型与训练</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
+        <div class="relative max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="reveal-on-scroll text-center mb-10">
+                <p class="text-xs font-mono text-white/40 mb-4 tracking-widest uppercase">ARCHITECTURE</p>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">四层业务能力架构</h2>
+                <p class="text-sm text-white/50">从硅片到信息载体 · 四层堆叠 · 四类用户各取所需</p>
+            </div>
 
-<a class="project-card" href="/projects/divo-distillation/">
-<div class="card-head"><span class="card-name">模型蒸馏与后训练</span></div>
-<p class="card-one-liner">模型蒸馏 + 后训练工程，配套开源《精馏手册》</p>
-<div class="card-meta">
-<span class="field-tag">AI 模型与训练</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
+            <!-- Layer stack -->
+            <div class="reveal-on-scroll mb-8">
+                <div class="flex flex-col gap-2">
+                    <!-- L1 -->
+                    <a href="https://wangjueju.cn/gen2ai" class="group no-underline block">
+                        <div class="relative rounded-xl p-4 sm:p-5 border border-[#1e3a5f]/30 bg-[#1e3a5f]/8 transition-all hover:scale-[1.01] hover:shadow-lg">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-black text-xs shrink-0 bg-[#1e3a5f]/20 text-[#1e3a5f]">L1</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="font-bold text-sm text-[#1e3a5f]">芯片与硬件及计算架构</h3>
+                                        <span class="text-xs font-mono text-white/30">Chip · Hardware · Computing Architecture</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono text-white/20 shrink-0">▓ 底层</span>
+                            </div>
+                            <p class="text-sm text-white/50 leading-relaxed pl-11">自研处理器 + 端侧推理部署 + 云-端协同调度——从硅片到能跑软件的硬件，底层全栈掌控。</p>
+                        </div>
+                    </a>
 
-<a class="project-card" href="/projects/pixelpx/">
-<div class="card-head"><span class="card-name">PixelPX 世界模型</span></div>
-<p class="card-one-liner">从光变化中涌现 3D 结构的像素风图像 / 世界生成模型</p>
-<div class="card-meta">
-<span class="field-tag">AI 模型与训练</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+                    <!-- L2 -->
+                    <a href="https://wangjueju.cn/gen2ai" class="group no-underline block">
+                        <div class="relative rounded-xl p-4 sm:p-5 border border-[#c084fc]/30 bg-[#c084fc]/8 transition-all hover:scale-[1.01] hover:shadow-lg">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-black text-xs shrink-0 bg-[#c084fc]/20 text-[#c084fc]">L2</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="font-bold text-sm text-[#c084fc]">模型训练与微调及部署</h3>
+                                        <span class="text-xs font-mono text-white/30">Model Training · Fine-tuning · Deployment</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono text-white/20 shrink-0">▓ 模型层</span>
+                            </div>
+                            <p class="text-sm text-white/50 leading-relaxed pl-11">自研模型核心 · 蒸馏 · 微调 · 防逆向——不是调用第三方 API，是自主训练、自主部署、自主保护。</p>
+                        </div>
+                    </a>
 
-<a class="project-card" href="/projects/medical-imaging-appliance/">
-<div class="card-head"><span class="card-name">医学影像模型一体机</span><span class="sponsor-badge" title="寻求临床合作与首台样机资金。">◈ 寻求赞助</span></div>
-<p class="card-one-liner">医学影像模型 appliance——交钥匙影像 AI 整机，EIC 融资标的同航道</p>
-<div class="card-meta">
-<span class="field-tag">AI 模型与训练</span>
-<span class="status st-maintained">● 维护中</span>
-</div>
-</a>
-</div>
-</section>
+                    <!-- L3 -->
+                    <a href="https://wangjueju.cn/gen2ai" class="group no-underline block">
+                        <div class="relative rounded-xl p-4 sm:p-5 border border-[#ffcc00]/30 bg-[#ffcc00]/8 transition-all hover:scale-[1.01] hover:shadow-lg">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-black text-xs shrink-0 bg-[#ffcc00]/20 text-[#ffcc00]">L3</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="font-bold text-sm text-[#ffcc00]">Agent 设计与部署</h3>
+                                        <span class="text-xs font-mono text-white/30">Agent Design & Deployment</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono text-white/20 shrink-0">▓ Agent层</span>
+                            </div>
+                            <p class="text-sm text-white/50 leading-relaxed pl-11">多 Agent 协作体系 · 管线编排 · 任务调度 · 自研 Agent 框架——让模型在具体业务场景中变成可执行的行动单元。</p>
+                        </div>
+                    </a>
 
-<section class="layer-section" id="layer-l3-agent" style="--layer-color:#B9770E">
-<h2 class="layer-title">L3 · Agent 与平台</h2>
-<p class="layer-role">让 AI 工程师真正干活的方法论、协议与平台体系</p>
-<div class="card-grid">
-<a class="project-card" href="/projects/vibe-agents/">
-<div class="card-head"><span class="card-name">Vibe Agents</span></div>
-<p class="card-one-liner">AI 工程师集群的运行方法论与规则资产本体——一条 rules 可能挽救一个工程项目</p>
-<div class="card-meta">
-<span class="field-tag">Agent 与自动化</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+                    <!-- L4 -->
+                    <a href="https://wangjueju.cn/gen2ai/admissions/c-users" class="group no-underline block">
+                        <div class="relative rounded-xl p-4 sm:p-5 border border-[#00ff96]/30 bg-[#00ff96]/8 transition-all hover:scale-[1.01] hover:shadow-lg">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-black text-xs shrink-0 bg-[#00ff96]/20 text-[#00ff96]">L4</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="font-bold text-sm text-[#00ff96]">干计算服务</h3>
+                                        <span class="text-xs font-mono text-white/30">Dry Computation Services</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono text-white/20 shrink-0">▓ 服务层</span>
+                            </div>
+                            <p class="text-sm text-white/50 leading-relaxed pl-11">新生抗原管线 · VCF-Report · pMHC 结构预测 · mRNA 优化 · 基因组解读报告 · 科普与教育——交付给人类的信息载体。</p>
+                        </div>
+                    </a>
+                </div>
 
-<a class="project-card" href="/projects/agents-matrix/">
-<div class="card-head"><span class="card-name">Agents Matrix 工作空间</span></div>
-<p class="card-one-liner">「1 Agent : 1 MCP : N A2A」的 agent 工作空间矩阵，正收敛为对外交割矩阵</p>
-<div class="card-meta">
-<span class="field-tag">Agent 与自动化</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
+                <!-- Stack annotation -->
+                <div class="flex items-center justify-center gap-2 mt-4 text-xs font-mono text-white/30">
+                    <span>L1 底层</span>
+                    <span>↑</span>
+                    <span>L2 模型</span>
+                    <span>↑</span>
+                    <span>L3 Agent</span>
+                    <span>↑</span>
+                    <span class="text-white/60">L4 服务 → 交付给人类</span>
+                </div>
+            </div>
 
-<a class="project-card" href="/projects/divo-a2a/">
-<div class="card-head"><span class="card-name">DiVo A2A</span></div>
-<p class="card-one-liner">Agent-to-Agent 协议服务：发现、委派与结算（JSON-RPC + Cloudflare 边缘）</p>
-<div class="card-meta">
-<span class="field-tag">Agent 与自动化</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+            <!-- Separator -->
+            <div class="reveal-on-scroll w-16 h-[1px] mx-auto bg-white/20 my-8"></div>
 
-<a class="project-card" href="/projects/divo-agent-platform/">
-<div class="card-head"><span class="card-name">Agent 治理平台</span></div>
-<p class="card-one-liner">Agent 治理 + Workspace + MCP Gateway 的企业级平台架构</p>
-<div class="card-meta">
-<span class="field-tag">Agent 与自动化</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
+            <!-- 4 User Types -->
+            <div class="reveal-on-scroll">
+                <div class="text-center mb-6">
+                    <h3 class="font-bold text-lg text-white mb-1">面向四类用户</h3>
+                    <p class="text-xs text-white/50">不同用户在不同层级找到价值</p>
+                </div>
 
-<a class="project-card" href="/projects/divo-cli/">
-<div class="card-head"><span class="card-name">DiVo 统一控制 CLI</span></div>
-<p class="card-one-liner">Agent-First 全域中控 CLI——意图搜索、自描述 Schema、--json、dry-run 预演</p>
-<div class="card-meta">
-<span class="field-tag">Agent 与自动化</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <!-- Research -->
+                    <a href="https://wangjueju.cn/gen2ai/admissions" class="group no-underline">
+                        <div class="glass-card rounded-lg p-4 border border-white/5 text-center hover:border-white/20 transition-all h-full">
+                            <div class="text-2xl mb-2">🔬</div>
+                            <h4 class="font-bold text-xs text-white mb-0.5">科研机构</h4>
+                            <p class="text-[10px] font-mono text-white/30 mb-2">Research</p>
+                            <p class="text-xs text-white/50 leading-relaxed">芯片架构合作 · 模型联合研发 · 全栈技术对接</p>
+                            <div class="flex items-center justify-center gap-1 mt-2">
+                                <div class="w-2 h-2 rounded-full bg-[#1e3a5f]"></div>
+                                <div class="w-2 h-2 rounded-full bg-[#c084fc]"></div>
+                                <div class="w-2 h-2 rounded-full bg-[#ffcc00]"></div>
+                                <div class="w-2 h-2 rounded-full border border-white/10 bg-transparent"></div>
+                            </div>
+                        </div>
+                    </a>
 
-<a class="project-card" href="/projects/divo-external-info-hub/">
-<div class="card-head"><span class="card-name">外部信息获取 Hub</span></div>
-<p class="card-one-liner">逆向 API 优先的外部信息获取体系——无公开 API 的站点也能稳定抽取结构化数据</p>
-<div class="card-meta">
-<span class="field-tag">数据与检索基础设施</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+                    <!-- Enterprise -->
+                    <a href="https://wangjueju.cn/gen2ai/admissions" class="group no-underline">
+                        <div class="glass-card rounded-lg p-4 border border-white/5 text-center hover:border-white/20 transition-all h-full">
+                            <div class="text-2xl mb-2">🏭</div>
+                            <h4 class="font-bold text-xs text-white mb-0.5">企业/制药</h4>
+                            <p class="text-[10px] font-mono text-white/30 mb-2">Enterprise</p>
+                            <p class="text-xs text-white/50 leading-relaxed">定制硬件部署 · 模型私有化 · Agent 定制 · 管线批量交付</p>
+                            <div class="flex items-center justify-center gap-1 mt-2">
+                                <div class="w-2 h-2 rounded-full bg-[#1e3a5f]"></div>
+                                <div class="w-2 h-2 rounded-full bg-[#c084fc]"></div>
+                                <div class="w-2 h-2 rounded-full bg-[#ffcc00]"></div>
+                                <div class="w-2 h-2 rounded-full bg-[#00ff96]"></div>
+                            </div>
+                        </div>
+                    </a>
 
-<a class="project-card" href="/projects/kill-ai-slop/">
-<div class="card-head"><span class="card-name">Kill AI Slop</span></div>
-<p class="card-one-liner">学术去 AI 痕迹——强 LLM + 强 Agent + 专项清洗 MCP 的 deslop 工具链</p>
-<div class="card-meta">
-<span class="field-tag">Agent 与自动化</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+                    <!-- Medical -->
+                    <a href="https://wangjueju.cn/gen2ai/admissions/c-users" class="group no-underline">
+                        <div class="glass-card rounded-lg p-4 border border-white/5 text-center hover:border-white/20 transition-all h-full">
+                            <div class="text-2xl mb-2">🏥</div>
+                            <h4 class="font-bold text-xs text-white mb-0.5">医疗机构</h4>
+                            <p class="text-[10px] font-mono text-white/30 mb-2">Medical</p>
+                            <p class="text-xs text-white/50 leading-relaxed">新生抗原管线 · 基因组报告 · 临床级干计算服务</p>
+                            <div class="flex items-center justify-center gap-1 mt-2">
+                                <div class="w-2 h-2 rounded-full border border-white/10 bg-transparent"></div>
+                                <div class="w-2 h-2 rounded-full border border-white/10 bg-transparent"></div>
+                                <div class="w-2 h-2 rounded-full border border-white/10 bg-transparent"></div>
+                                <div class="w-2 h-2 rounded-full bg-[#00ff96]"></div>
+                            </div>
+                        </div>
+                    </a>
 
-<a class="project-card" href="/projects/deep-research-matrix/">
-<div class="card-head"><span class="card-name">深研 Agent 矩阵</span><span class="sponsor-badge" title="深研矩阵常年吃 GPU——寻求算力支持。">◈ 寻求赞助</span></div>
-<p class="card-one-liner">每领域一个深研 Agent：自带数据集与数据库的文献综述→实验设计→论文生成闭环</p>
-<div class="card-meta">
-<span class="field-tag">Agent 与自动化</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
+                    <!-- Personal -->
+                    <a href="https://wangjueju.cn/gen2ai/admissions/c-users" class="group no-underline">
+                        <div class="glass-card rounded-lg p-4 border border-white/5 text-center hover:border-white/20 transition-all h-full">
+                            <div class="text-2xl mb-2">👤</div>
+                            <h4 class="font-bold text-xs text-white mb-0.5">个人/C端</h4>
+                            <p class="text-[10px] font-mono text-white/30 mb-2">Personal</p>
+                            <p class="text-xs text-white/50 leading-relaxed">四维一体数字孪生 · 基因组解读 · 科普与教育</p>
+                            <div class="flex items-center justify-center gap-1 mt-2">
+                                <div class="w-2 h-2 rounded-full border border-white/10 bg-transparent"></div>
+                                <div class="w-2 h-2 rounded-full border border-white/10 bg-transparent"></div>
+                                <div class="w-2 h-2 rounded-full border border-white/10 bg-transparent"></div>
+                                <div class="w-2 h-2 rounded-full bg-[#00ff96]"></div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
 
-<a class="project-card" href="/projects/ecom-agent-system/">
-<div class="card-head"><span class="card-name">电商自动化 Agent 体系</span></div>
-<p class="card-one-liner">上架 → 询盘 → 接单 → 发货 → 售后的全流程自动化 agent 基础设施</p>
-<div class="card-meta">
-<span class="field-tag">Agent 与自动化</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
+            <!-- Desensitization note + GitHub link -->
+            <div class="reveal-on-scroll flex items-center justify-center gap-4 mt-6">
+                <p class="text-xs text-white/30 text-center leading-relaxed">
+                    L1-L3 的底层实现细节不在对外页面披露范围，可在合作框架下按需对接。
+                </p>
+                <a
+                    href="http://dev.wangjueju.cn"
+                    target="_blank"
+                    class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 border border-white/10
+                        hover:bg-white/15 hover:border-white/30 transition-all no-underline group"
+                    aria-label="GitHub"
+                >
+                    <svg class="w-5 h-5 text-white/60 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
 
-<a class="project-card" href="/projects/investigate-lens/">
-<div class="card-head"><span class="card-name">Investigate Lens</span></div>
-<p class="card-one-liner">工作环境资产审计——扫描 → 知识 → 复用的 RAG 审计工具</p>
-<div class="card-meta">
-<span class="field-tag">数据与检索基础设施</span>
-<span class="status st-maintained">● 维护中</span>
-</div>
-</a>
+    <!-- ═══ Section 5: CTA ═══ -->
+    <section id="cta" class="relative py-16 px-4 sm:px-6 bg-[#1a1a2e]">
+        <div class="relative max-w-3xl mx-auto text-center">
+            <div class="glass-card rounded-2xl p-8 border border-deepblue/20 bg-deepblue/[0.06]">
+                <h2 class="text-2xl sm:text-3xl font-black text-white mb-3">开始你的理解之旅</h2>
+                <p class="text-sm text-white/50 mb-6">从基因到蛋白质，从突变到疫苗，从数据到决策——DiVo Gen²AI 已经在跑。</p>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <a href="https://wangjueju.cn/gen2ai" class="inline-flex items-center gap-1.5 text-xs font-bold px-5 py-2.5 rounded-lg bg-[#1e3a5f] text-white hover:bg-[#1e3a5f]/80 transition-colors no-underline shadow-md">
+                        进入 Gen²AI →
+                    </a>
+                    <a href="https://wangjueju.cn/gen2ai/admissions/c-users" class="inline-flex items-center gap-1.5 text-xs font-bold px-5 py-2.5 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors no-underline">
+                        四维一体数字孪生
+                    </a>
+                    <a href="https://wangjueju.cn/gen2ai/blog" class="inline-flex items-center gap-1.5 text-xs font-bold px-5 py-2.5 rounded-lg bg-white/5 text-white/70 hover:bg-white/10 transition-colors no-underline">
+                        知识博客
+                    </a>
+                </div>
+            </div>
 
-<a class="project-card" href="/projects/agent-foundations/">
-<div class="card-head"><span class="card-name">Agent 平台地基</span></div>
-<p class="card-one-liner">divocli / webui 平台基础与 PlayGarden 实验场的早期地基</p>
-<div class="card-meta">
-<span class="field-tag">Agent 与自动化</span>
-<span class="status st-archived">● 已归档</span>
-</div>
-</a>
+            <p class="text-xs font-mono text-white/30 mt-8 tracking-widest">
+                DiVo Gen²AI · 前沿 + 全能 · DiVo Computing 砥尚计算 · Understanding is All You Need
+            </p>
+        </div>
+    </section>
 
-<a class="project-card" href="/projects/divo-drone-sim-runtime/">
-<div class="card-head"><span class="card-name">无人机仿真运行时</span></div>
-<p class="card-one-liner">PX4 SITL + QGC noVNC + MAVLink Sidecar 的开箱即用仿真基础设施</p>
-<div class="card-meta">
-<span class="field-tag">机器人与仿真</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+    <!-- ═══ 三部曲 ═══ -->
+    <section class="py-12 px-4 bg-[#f8f6f1] text-black">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="h-px w-8 bg-primary/50"></span>
+                <span class="text-primary font-mono text-xs tracking-[0.3em] uppercase">三部曲 · Trilogy</span>
+                <span class="h-px flex-1 bg-black/10"></span>
+            </div>
+            <h2 class="font-serif text-xl font-bold mb-6">从人的生物性到社会性</h2>
+            <p class="text-sm text-black/60 mb-8 leading-relaxed">意识 → 精神障碍 → 经济与社会。三本小册子，三个层面，共同构成一个从外到内、从群体到个体的理解图谱。</p>
+            <div class="grid gap-6 sm:grid-cols-1 lg:grid-cols-3">
+                <!-- Book 1 -->
+                <a href="https://wangjueju.cn/zh-hans/understandingisallyouneed/consciousness" class="group border-2 border-black bg-white p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all no-underline text-black block">
+                    <h3 class="font-serif text-lg font-bold group-hover:bg-black group-hover:text-white transition-colors px-1 inline-block">
+                        意识之生命能动性的结构进化范式导论
+                    </h3>
+                    <p class="mt-2 text-sm text-black/60 leading-relaxed">
+                        从生命能动性到意识核心命题，一部关于意识本质的跨学科探索。
+                    </p>
+                    <p class="mt-3 font-mono text-xs text-black/40">7 章 · 理解人自身的想法的起源</p>
+                </a>
 
-<a class="project-card" href="/projects/robotics-program/">
-<div class="card-head"><span class="card-name">DiVo Robotics 机器人底座</span><span class="sponsor-badge" title="寻求硬件合作与样机资金。">◈ 寻求赞助</span></div>
-<p class="card-one-liner">运动控制 + 感知 + agent 决策的统一机器人底座（C 端陪伴硬件 / B 端工业机器人）</p>
-<div class="card-meta">
-<span class="field-tag">机器人与仿真</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
+                <!-- Book 2 -->
+                <a href="https://wangjueju.cn/zh-hans/understandingisallyouneed/fdamage" class="group border-2 border-black bg-white p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all no-underline text-black block">
+                    <h3 class="font-serif text-lg font-bold group-hover:bg-black group-hover:text-white transition-colors px-1 inline-block">
+                        Fdamage：价格损益因子
+                    </h3>
+                    <p class="mt-2 text-sm text-black/60 leading-relaxed">
+                        让你看清人类经济史与未来——从代谢损伤出发构建组织结构与价格形成的理论框架。
+                    </p>
+                    <p class="mt-3 font-mono text-xs text-black/40">7 章 · 理解人与社会及历史</p>
+                </a>
 
-<a class="project-card" href="/projects/zero-trust-platform/">
-<div class="card-head"><span class="card-name">零信任外包平台</span></div>
-<p class="card-one-liner">Agent 接单 + 执行 + 交付的 AAAS 系统，Web 只展示进度</p>
-<div class="card-meta">
-<span class="field-tag">Agent 与自动化</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
+                <!-- Book 3 -->
+                <a href="https://wangjueju.cn/zh-hans/understandingisallyouneed/mental-disorders" class="group border-2 border-black bg-white p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all no-underline text-black block">
+                    <h3 class="font-serif text-lg font-bold group-hover:bg-black group-hover:text-white transition-colors px-1 inline-block">
+                        精神障碍之遗传突变发育代谢及社会环境互作原理
+                    </h3>
+                    <p class="mt-2 text-sm text-black/60 leading-relaxed">
+                        从基础生物学到社会结构，系统梳理精神障碍的科学认知与人文反思。
+                    </p>
+                    <p class="mt-3 font-mono text-xs text-black/40">8 章 · 理解人的神经中枢与心理行为</p>
+                </a>
+            </div>
 
-<a class="project-card" href="/projects/divo-docforge/">
-<div class="card-head"><span class="card-name">DiVo DocForge</span></div>
-<p class="card-one-liner">文档生成 AAAS</p>
-<div class="card-meta">
-<span class="field-tag">Agent 与自动化</span>
-<span class="status st-maintained">● 维护中</span>
-</div>
-</a>
+            <div class="mt-6 text-center">
+                <a href="/preface.html" class="inline-flex items-center gap-1 text-sm font-bold text-primary hover:text-accent transition-colors no-underline">
+                    阅读总序 → 重要的是理解世界，而不是改造世界
+                </a>
+            </div>
+        </div>
+    </section>
 
-<a class="project-card" href="/projects/divo-chat/">
-<div class="card-head"><span class="card-name">DiVo Chat</span></div>
-<p class="card-one-liner">AI 对话 AAAS（已归档，代码保留）</p>
-<div class="card-meta">
-<span class="field-tag">Agent 与自动化</span>
-<span class="status st-archived">● 已归档</span>
-</div>
-</a>
-</div>
-</section>
+    <!-- ═══ 开源项目 ═══ -->
+    <section class="py-12 px-4 bg-[#0a1128] text-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="h-px w-8 bg-accent/50"></span>
+                <span class="text-accent font-mono text-xs tracking-[0.3em] uppercase">Open Source · 开源</span>
+                <span class="h-px flex-1 bg-white/10"></span>
+            </div>
+            <div class="grid gap-6 sm:grid-cols-2">
+                <a href="https://github.com/sealionking/wangjuejudotcngen2ai" target="_blank" rel="noopener" class="group border-2 border-white/20 bg-white/5 p-6 rounded-xl hover:border-accent/50 hover:bg-white/10 transition-all no-underline block">
+                    <div class="flex items-center gap-2 mb-3">
+                        <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        <h3 class="font-bold text-lg text-white group-hover:text-accent transition-colors">wangjuejudotcngen2ai</h3>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Gen²AI — 生物计算与AI辅助蛋白质工程平台。集成结构预测、酶活性分析、免疫原性评估等全栈生物计算工具链。
+                    </p>
+                    <span class="inline-block mt-3 font-mono text-xs text-accent/80 group-hover:text-accent transition-colors">GitHub →</span>
+                </a>
+                <a href="https://github.com/sealionking/divola-pub" target="_blank" rel="noopener" class="group border-2 border-white/20 bg-white/5 p-6 rounded-xl hover:border-accent/50 hover:bg-white/10 transition-all no-underline block">
+                    <div class="flex items-center gap-2 mb-3">
+                        <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        <h3 class="font-bold text-lg text-white group-hover:text-accent transition-colors">divola-pub</h3>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        DiVoLa-Pub — DiVo AI辅助学习与出版系统。Markdown驱动独立阅读器，Neo-Brutalist设计风格。
+                    </p>
+                    <span class="inline-block mt-3 font-mono text-xs text-accent/80 group-hover:text-accent transition-colors">GitHub →</span>
+                </a>
+            </div>
+        </div>
+    </section>
 
-<section class="layer-section" id="layer-l4-service" style="--layer-color:#6C3483">
-<h2 class="layer-title">L4 · 服务与产品</h2>
-<p class="layer-role">干计算管线、Web 产品与对外交付——能力栈的最终出口</p>
-<div class="card-grid">
-<a class="project-card" href="/projects/divo-cmc-ai/">
-<div class="card-head"><span class="card-name">DiVo CMC AI</span><span class="sponsor-badge" title="寻求药企 CMC 合作场景与工艺数据。">◈ 寻求赞助</span></div>
-<p class="card-one-liner">CMC（制剂工艺）智能优化平台——干计算管线向药物研发体系的 pre 工业化延伸</p>
-<div class="card-meta">
-<span class="field-tag">生物计算管线</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
+    <!-- ═══ Footer ═══ -->
+    <footer class="bg-[#0a1128] border-t border-white/10 py-8 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-gray-500 text-sm font-mono">
+                &copy; 2025 SealionKing. Understanding is All You Need · DiVo Gen²AI
+            </p>
+        </div>
+    </footer>
 
-<a class="project-card" href="/projects/divoprotein/">
-<div class="card-head"><span class="card-name">DiVoProtein</span></div>
-<p class="card-one-liner">14 条蛋白质工程管线、43 个工具的自研干计算管线体系</p>
-<div class="card-meta">
-<span class="field-tag">生物计算管线</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/longlife/">
-<div class="card-head"><span class="card-name">冻龄长寿管线</span></div>
-<p class="card-one-liner">12 条长寿蛋白质管线（人类线已停止，作为能力证明保留）</p>
-<div class="card-meta">
-<span class="field-tag">生物计算管线</span>
-<span class="status st-archived">● 已归档</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/drli-wensheng/">
-<div class="card-head"><span class="card-name">蛋白质工程 · 罗非鱼 NPY</span></div>
-<p class="card-one-liner">罗非鱼 NPY / 受体蛋白质工程与 Protenix 预测</p>
-<div class="card-meta">
-<span class="field-tag">生物计算管线</span>
-<span class="status st-maintained">● 维护中</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/asparaginase/">
-<div class="card-head"><span class="card-name">L-天冬酰胺酶工程</span></div>
-<p class="card-one-liner">酶工程与分子对接——L-天冬酰胺酶改造</p>
-<div class="card-meta">
-<span class="field-tag">生物计算管线</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/neoantigen/">
-<div class="card-head"><span class="card-name">肿瘤新抗原管线</span><span class="sponsor-badge" title="寻求共同创业 / 联合开发伙伴。">◈ 寻求赞助</span></div>
-<p class="card-one-liner">对标 Moderna mRNA-4157 III 期工业标准的全流程交钥匙干计算管线</p>
-<div class="card-meta">
-<span class="field-tag">生物计算管线</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/early-bio-explorations/">
-<div class="card-head"><span class="card-name">早期生信探索（归档）</span></div>
-<p class="card-one-liner">0A1 / 0F / 旧算法与模型优化等早期探索的合并归档</p>
-<div class="card-meta">
-<span class="field-tag">生物计算管线</span>
-<span class="status st-archived">● 已归档</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/cropgenome/">
-<div class="card-head"><span class="card-name">作物基因组</span></div>
-<p class="card-one-liner">S2 植物育种唯一载体——作物基因组管线</p>
-<div class="card-meta">
-<span class="field-tag">基因组与育种</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/livestock-breeding/">
-<div class="card-head"><span class="card-name">畜牧育种计算</span><span class="sponsor-badge" title="寻求育种数据与产业合作。">◈ 寻求赞助</span></div>
-<p class="card-one-liner">S2 动物育种方向载体——育种数字孪生</p>
-<div class="card-meta">
-<span class="field-tag">基因组与育种</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/virtual-cell-contest/">
-<div class="card-head"><span class="card-name">虚拟细胞竞赛 VCC2026</span><span class="sponsor-badge" title="23G 数据建模吃算力——寻求 GPU 支持。">◈ 寻求赞助</span></div>
-<p class="card-one-liner">HPA 压力汤容器建模主战场——23G 数据的 GTA 矩阵虚拟细胞建模</p>
-<div class="card-meta">
-<span class="field-tag">虚拟细胞与胚胎</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/virtual-embryo-contest/">
-<div class="card-head"><span class="card-name">虚拟胚胎竞赛 2026</span></div>
-<p class="card-one-liner">虚拟胚胎竞赛平行线（调研存档就绪，暂缓状态）</p>
-<div class="card-meta">
-<span class="field-tag">虚拟细胞与胚胎</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/wangjueju-cn/">
-<div class="card-head"><span class="card-name">wangjueju.cn 主站</span></div>
-<p class="card-one-liner">12 语硬实力门户：五层范式 + GAO（AI 可发现性）+ MCP Server</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/jueju-portal-apps/">
-<div class="card-head"><span class="card-name">前端应用群</span></div>
-<p class="card-one-liner">wangjueju.cn 前端按内容专栏原子化拆分的约 25 个应用</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/portal-development-service/">
-<div class="card-head"><span class="card-name">出海门户开发服务</span></div>
-<p class="card-one-liner">五层范式 + 12 语国际化 + GAO 的整站开发服务</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/gaokao/">
-<div class="card-head"><span class="card-name">DiVo Gaokao</span></div>
-<p class="card-one-liner">高考志愿智能推荐——2991 高校 × 458 万+ 录取线 × 三阶段概率融合</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/liuxueguwen/">
-<div class="card-head"><span class="card-name">留学顾问（归档）</span></div>
-<p class="card-one-liner">AI 留学咨询系统（2026-08 停用，代码保留）</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-archived">● 已归档</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/xueba/">
-<div class="card-head"><span class="card-name">学霸留学</span></div>
-<p class="card-one-liner">留学工具站</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-maintained">● 维护中</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/llmcertor/">
-<div class="card-head"><span class="card-name">LLMCertor</span></div>
-<p class="card-one-liner">LLM 证书服务</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-maintained">● 维护中</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/divo-artkit/">
-<div class="card-head"><span class="card-name">DiVoArtKit</span></div>
-<p class="card-one-liner">AI 艺术工具</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-maintained">● 维护中</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/open-house-poster/">
-<div class="card-head"><span class="card-name">Open House 海报生成</span></div>
-<p class="card-one-liner">活动 Open House 海报自动生成</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-maintained">● 维护中</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/divo-xbbg-api/">
-<div class="card-head"><span class="card-name">金融数据 API</span></div>
-<p class="card-one-liner">金融市场数据 API 服务</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/vaccine-prediction/">
-<div class="card-head"><span class="card-name">疫苗效果 AI 预测（归档）</span></div>
-<p class="card-one-liner">疫苗效果预测模型（战略停止，资产保留）</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-archived">● 已归档</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/wangjueju-form/">
-<div class="card-head"><span class="card-name">表单收集服务</span></div>
-<p class="card-one-liner">4A 顾问第二层：飞书表格需求收集</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/windows-software-suite/">
-<div class="card-head"><span class="card-name">Windows 软件开发集</span></div>
-<p class="card-one-liner">桌面软件：语音输入（DiVo-voice-input）等</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-development">● 建设中</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/gen2ai-articles/">
-<div class="card-head"><span class="card-name">gen2ai 公网文章仓</span></div>
-<p class="card-one-liner">wangjueju.cn/gen2ai 公开技术叙事——脱敏模型与管线源码</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/ip-registration-service/">
-<div class="card-head"><span class="card-name">软著与专利注册服务</span></div>
-<p class="card-one-liner">软件著作权 / 实用新型注册代理——面向科创加分与职称评审的按需组装交付</p>
-<div class="card-meta">
-<span class="field-tag">Web 与数字产品</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/divo-en-joy/">
-<div class="card-head"><span class="card-name">DiVo En Joy（Minecraft）</span></div>
-<p class="card-one-liner">Minecraft 编程学习平台 + 社区服务器</p>
-<div class="card-meta">
-<span class="field-tag">生活与社区</span>
-<span class="status st-active">● 活跃</span>
-</div>
-</a>
-
-<a class="project-card" href="/projects/music-station/">
-<div class="card-head"><span class="card-name">音乐站</span></div>
-<p class="card-one-liner">Jellyfin 自托管音乐流媒体</p>
-<div class="card-meta">
-<span class="field-tag">生活与社区</span>
-<span class="status st-maintained">● 维护中</span>
-</div>
-</a>
-</div>
-</section>
-
-
-</main>
-<footer class="site-footer">
-<div class="container">
-<p>© 2026 wangjueju · DiVo Gen²AI — Understanding is All You Need</p>
-<p class="footer-note">本站由 data/projects.yaml 单一数据源经 build.py 生成。</p>
-</div>
-</footer>
+    <!-- Scroll reveal observer -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const els = document.querySelectorAll('.reveal-on-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('is-visible');
+                        observer.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            els.forEach(el => observer.observe(el));
+        });
+    </script>
 </body>
 </html>
