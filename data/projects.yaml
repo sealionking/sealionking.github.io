@@ -26,31 +26,41 @@ layers:
     name_en: L1 · Chip & Computing Architecture
     role_zh: 为计算生物学设计领域专用处理器——从指令集到综合验证的完整芯片工程
     role_en: Domain-specific processors for computational biology — full chip engineering from ISA to sign-off
-    color: '#14518C'
+    color: '#fb7185'
+    panel_from: '#2a0f1a'
+    panel_to: '#170a10'
   - id: infra
     name_zh: INFRA · 基础设施
     name_en: INFRA · Infrastructure
     role_zh: 推理引擎、检索、算力调度——芯片能力的出口，模型能力的地基
     role_en: Inference engines, retrieval, and compute scheduling — the exit of silicon, the foundation of models
-    color: '#C0392B'
+    color: '#818cf8'
+    panel_from: '#0d1430'
+    panel_to: '#080d1f'
   - id: l2-model
     name_zh: L2 · 模型与训练
     name_en: L2 · Models & Training
     role_zh: 自研与微调的生物模型、生成模型与 LLM 训练底座
     role_en: Self-trained and fine-tuned bio-models, generative models, and LLM training foundations
-    color: '#1E8449'
+    color: '#2dd4bf'
+    panel_from: '#06201f'
+    panel_to: '#041312'
   - id: l3-agent
     name_zh: L3 · Agent 与平台
     name_en: L3 · Agents & Platforms
     role_zh: 让 AI 工程师真正干活的方法论、协议与平台体系
     role_en: The methodology, protocols, and platforms that make AI engineers actually work
-    color: '#B9770E'
+    color: '#22d3ee'
+    panel_from: '#0b1e30'
+    panel_to: '#071322'
   - id: l4-service
     name_zh: L4 · 服务与产品
     name_en: L4 · Services & Products
     role_zh: 干计算管线、Web 产品与对外交付——能力栈的最终出口
     role_en: Dry-computation pipelines, web products, and deliveries — the final outlet of the stack
-    color: '#6C3483'
+    color: '#34d399'
+    panel_from: '#071f1e'
+    panel_to: '#040f12'
 
 fields:
   - {id: chip-eda,        name_zh: 芯片与 EDA,          name_en: Chip & EDA}

@@ -3,56 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2a46">
 <title>生物折叠计算核心 · wangjueju</title>
 <meta name="description" content="boltzgen 预测与反向折叠框架，肽段 / 锌指靶向设计实例与训练验证集">
 <link rel="canonical" href="https://dev.wangjueju.cn/projects/bio-folding-core/">
 <meta property="og:title" content="生物折叠计算核心 · wangjueju">
 <meta property="og:description" content="boltzgen 预测与反向折叠框架，肽段 / 锌指靶向设计实例与训练验证集">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body class="noise">
 <header class="site-header">
-<div class="container header-inner">
-<a class="brand" href="/">wangjueju<span class="brand-dot">·</span>dev</a>
-<nav class="site-nav"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/preface.html">总序</a><a class="nav-link" href="https://wangjueju.cn">主站</a><a class="nav-link" href="https://github.com/sealionking">GitHub</a><a class="nav-lang" href="/en/projects/bio-folding-core/" lang="en">English</a></nav>
+<div class="header-inner">
+<a class="brand" href="/">
+<span class="brand-name">wangjueju·dev</span>
+<span class="brand-sub">DEV.WANGJUEJU.CN</span>
+</a>
+<nav class="site-nav"><a class="nav-link" href="/#sec-arch">五层架构</a><a class="nav-link" href="/#sec-fields">领域</a><a class="nav-link" href="/preface.html">总序</a><a class="nav-link" href="https://wangjueju.cn">主站</a><a class="nav-link" href="https://github.com/sealionking">GitHub</a></nav>
+<div class="header-lang-slot">
+<a class="nav-lang" href="/en/projects/bio-folding-core/" lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>EN</span></a>
+</div>
 </div>
 </header>
-<main class="container">
 
-<section class="project-hero">
+<main class="portal">
+<section class="project-hero" style="--layer-color:#2dd4bf">
 <p class="breadcrumb"><a href="/">首页</a> › <a href="/#layer-l2-model">L2 · 模型与训练</a> › 生物折叠计算核心</p>
 <h1>生物折叠计算核心</h1>
 <p class="project-one-liner">boltzgen 预测与反向折叠框架，肽段 / 锌指靶向设计实例与训练验证集</p>
 <div class="project-meta">
 <span class="meta-item"><span class="meta-key">领域</span>生物计算管线</span>
-<span class="meta-item"><span class="meta-key">层级</span>L2 · 模型与训练</span>
+<span class="meta-item"><span class="meta-key">层级</span><span class="layer-badge">L2 · 模型与训练</span></span>
 <span class="meta-item"><span class="meta-key">状态</span>活跃</span>
 </div>
 <div class="project-meta-badges"><span class="sponsor-badge" title="折叠计算吃 GPU——寻求算力支持以扩大验证规模。">◈ 寻求赞助</span></div>
 </section>
-<section class="project-block project-desc"></section>
-<section class="project-block"><h3>关键事实</h3><ul class="highlights"><li>预测 + 反向折叠双向框架</li><li>多肽段 / 靶向设计实例库</li></ul></section>
-<section class="project-block"><h3>技术栈</h3><div class="tech-chips"><span class="tech-chip">Python</span><span class="tech-chip">PyTorch</span><span class="tech-chip">boltzgen</span></div></section>
-<section class="project-block"><h3>相关链接</h3><ul class="link-list"><li><a href="https://github.com/sealionking/divo-community-boltz">DiVo community boltz</a></li></ul></section>
+<section class="project-block project-desc reveal"><div class="block-kicker">ABOUT · 是什么</div></section>
+<section class="project-block reveal"><div class="block-kicker">KEY FACTS · 关键事实</div><ul class="highlights"><li>预测 + 反向折叠双向框架</li><li>多肽段 / 靶向设计实例库</li></ul></section>
+<section class="project-block reveal"><div class="block-kicker">TECH STACK · 技术栈</div><div class="tech-chips"><span class="tech-chip">Python</span><span class="tech-chip">PyTorch</span><span class="tech-chip">boltzgen</span></div></section>
+<section class="project-block reveal"><div class="block-kicker">LINKS · 相关链接</div><ul class="link-list"><li><a href="https://github.com/sealionking/divo-community-boltz" rel="noopener">DiVo community boltz ↗</a></li></ul></section>
 
-<section class="sponsor-block">
-<h3>赞助与合作</h3>
+<section class="sponsor-block reveal">
+<div class="block-kicker">SPONSOR · 赞助与合作</div>
 <p>本项目寻求以下形态的支持：</p>
-<p class="sponsor-kinds">算力</p>
+<p class="sponsor-kinds">◈ 算力</p>
 <p></p>
 <p><a class="sponsor-cta" href="mailto:juejuwang@gmail.com?subject=Sponsor%3A%20%E7%94%9F%E7%89%A9%E6%8A%98%E5%8F%A0%E8%AE%A1%E7%AE%97%E6%A0%B8%E5%BF%83">来信洽谈 → juejuwang@gmail.com</a></p>
 </section>
 
-<section class="project-block"><h3>同领域项目</h3><div class="related-list"><a class="related-item" href="/projects/divo-cmc-ai/">DiVo CMC AI</a><a class="related-item" href="/projects/divoprotein/">DiVoProtein</a><a class="related-item" href="/projects/longlife/">冻龄长寿管线</a><a class="related-item" href="/projects/drli-wensheng/">蛋白质工程 · 罗非鱼 NPY</a><a class="related-item" href="/projects/asparaginase/">L-天冬酰胺酶工程</a><a class="related-item" href="/projects/neoantigen/">肿瘤新抗原管线</a></div></section>
-
+<section class="project-block reveal"><div class="block-kicker">RELATED · 同领域项目</div><div class="related-list"><a class="related-item" href="/projects/divo-cmc-ai/">DiVo CMC AI</a><a class="related-item" href="/projects/divoprotein/">DiVoProtein</a><a class="related-item" href="/projects/longlife/">冻龄长寿管线</a><a class="related-item" href="/projects/drli-wensheng/">蛋白质工程 · 罗非鱼 NPY</a><a class="related-item" href="/projects/asparaginase/">L-天冬酰胺酶工程</a><a class="related-item" href="/projects/neoantigen/">肿瘤新抗原管线</a></div></section>
 </main>
+
 <footer class="site-footer">
-<div class="container">
-<p>© 2026 wangjueju · DiVo Gen²AI — Understanding is All You Need</p>
-<p class="footer-note">本站由 data/projects.yaml 单一数据源经 build.py 生成。</p>
+<div class="footer-links">
+© 2026 wangjueju · DiVo Gen²AI — Understanding is All You Need ·
+<a href="https://wangjueju.cn">wangjueju.cn</a> ·
+<a href="/preface.html">总序</a> ·
+<a href="https://github.com/sealionking">GitHub</a>
 </div>
+<p class="footer-note">本站由 data/projects.yaml 单一数据源经 build.py 生成 · 深蓝设计语言照搬 wangjueju-pubentry</p>
 </footer>
+<script src="/assets/script.js"></script>
 </body>
 </html>

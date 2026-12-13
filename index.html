@@ -3,69 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2a46">
 <title>wangjueju · 开发者档案</title>
-<meta name="description" content="DiVo Gen²AI — Understanding is All You Need. 五层能力架构 / Five-layer capability architecture.">
+<meta name="description" content="DiVo Gen²AI — Understanding is All You Need. Five-layer capability architecture: L1 Chip → INFRA → L2 Models → L3 Agents → L4 Services.">
 <link rel="canonical" href="https://dev.wangjueju.cn/">
 <meta property="og:title" content="wangjueju · 开发者档案">
-<meta property="og:description" content="DiVo Gen²AI — Understanding is All You Need. 五层能力架构 / Five-layer capability architecture.">
+<meta property="og:description" content="DiVo Gen²AI — Understanding is All You Need. Five-layer capability architecture: L1 Chip → INFRA → L2 Models → L3 Agents → L4 Services.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body class="noise">
 <header class="site-header">
-<div class="container header-inner">
-<a class="brand" href="/">wangjueju<span class="brand-dot">·</span>dev</a>
-<nav class="site-nav"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/preface.html">总序</a><a class="nav-link" href="https://wangjueju.cn">主站</a><a class="nav-link" href="https://github.com/sealionking">GitHub</a><a class="nav-lang" href="/en/" lang="en">English</a></nav>
+<div class="header-inner">
+<a class="brand" href="/">
+<span class="brand-name">wangjueju·dev</span>
+<span class="brand-sub">DEV.WANGJUEJU.CN</span>
+</a>
+<nav class="site-nav"><a class="nav-link" href="/#sec-arch">五层架构</a><a class="nav-link" href="/#sec-fields">领域</a><a class="nav-link" href="/preface.html">总序</a><a class="nav-link" href="https://wangjueju.cn">主站</a><a class="nav-link" href="https://github.com/sealionking">GitHub</a></nav>
+<div class="header-lang-slot">
+<a class="nav-lang" href="/en/" lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>EN</span></a>
+</div>
 </div>
 </header>
-<main class="container">
 
 <section class="hero">
-<h1>wangjueju</h1>
-<p class="hero-tagline">开发者档案 · DiVo Gen²AI</p>
-<p class="hero-motto">Understanding is All You Need</p>
-<p class="hero-brand">DiVo Gen²AI — Genetic × Generative AI</p>
-<p class="hero-links">
-<a href="mailto:juejuwang@gmail.com">juejuwang@gmail.com</a>
-<a href="https://github.com/sealionking">GitHub</a>
-<a href="https://wangjueju.cn">wangjueju.cn</a>
-</p>
+<div class="hero-bg"></div>
+<canvas class="hero-matrix"></canvas>
+<div class="hero-center">
+<div class="terminal-wrap">
+<div class="terminal">
+<div class="terminal-scan"></div>
+<div class="terminal-bar">
+<div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div>
+<span class="terminal-title">DEV PROFILE TERMINAL v1.0</span>
+</div>
+<div class="terminal-body"></div>
+<div class="terminal-foot"><span>SYS.OK</span><span>jueju@dev.wangjueju.cn:~$</span></div>
+<div class="hero-follow">
+<span>FOLLOW THE WHITE RABBIT ↓</span>
+<button type="button" class="follow-arrow" aria-label="scroll to portal">
+<svg width="40" height="40" viewBox="0 0 56 56" fill="none">
+<circle cx="28" cy="28" r="26" fill="rgba(0,255,65,0.08)" stroke="rgba(0,255,65,0.5)" stroke-width="2"/>
+<path d="M18 24 L28 36 L38 24" stroke="#00ff96" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="hero-fade"></div>
+<script type="application/json" id="terminal-data">["> whoami", "wangjueju — DiVo Gen²AI", "> cat mission.txt", "Understanding is All You Need.", "> ls capability-layers/", "L1 silicon / INFRA / L2 models / L3 agents / L4 services", "> find ~/projects -name '*.done' | wc -l", "58 projects · 10 fields · zh/EN", "INITIALIZING PROFILE ...", "ACCESS GRANTED — dev.wangjueju.cn"]</script>
 </section>
-
-<section class="fields">
-<h2>领域</h2>
+<main class="portal">
+<section id="portal">
+<div class="portal-head reveal">
+<h1>开发者档案</h1>
+<p>五层能力架构 × 领域 · 58 个项目的完整工作档案</p>
+</div>
+<section class="section-panel grid-pattern reveal" id="sec-fields" style="--layer-color:#22d3ee;--panel-from:#0b1e30;--panel-to:#071322;">
+<p class="section-kicker">01 · FIELDS · 十大领域</p>
+<h2 class="section-title">领域总览</h2>
+<p class="section-sub">所有项目按十个领域归档，每个领域标签都链回项目卡片。</p>
 <div class="field-chips"><span class="field-chip">芯片与 EDA <span class="chip-count">3</span></span><span class="field-chip">生物计算管线 <span class="chip-count">8</span></span><span class="field-chip">基因组与育种 <span class="chip-count">2</span></span><span class="field-chip">虚拟细胞与胚胎 <span class="chip-count">2</span></span><span class="field-chip">AI 模型与训练 <span class="chip-count">5</span></span><span class="field-chip">Agent 与自动化 <span class="chip-count">12</span></span><span class="field-chip">Web 与数字产品 <span class="chip-count">15</span></span><span class="field-chip">数据与检索基础设施 <span class="chip-count">7</span></span><span class="field-chip">机器人与仿真 <span class="chip-count">2</span></span><span class="field-chip">生活与社区 <span class="chip-count">2</span></span></div>
-<p class="sponsor-legend">标注〔寻求赞助〕的项目，欢迎资金、算力或合作形态的支持——直接来信谈。</p>
+<p class="sponsor-legend">标注 <span class="sponsor-badge">◈ 寻求赞助</span> 的项目欢迎资金 / 算力 / 合作支持——直接来信谈。</p>
 </section>
 
-<div class="page-title-row"><h2 class="page-section-title">五层能力架构</h2></div>
+<section class="section-panel reveal" id="sec-arch" style="--layer-color:#f2f6fb;--panel-from:#091a2e;--panel-to:#050e1a;">
+<p class="section-kicker" style="color:#7dd3fc">02 · CAPABILITY STACK · 五层能力架构</p>
+<h2 class="section-title">从芯片到服务的五层能力</h2>
+<p class="section-sub">L1 芯片 → INFRA 基础设施 → L2 模型 → L3 Agent → L4 服务——每层独立成节，层内项目玻璃卡列表。</p>
+<blockquote class="section-quote">理解先于改造：能力栈的每一层都为理解世界而建。Understanding is All You Need.</blockquote>
+</section>
 
-<section class="layer-section" id="layer-l1-chip" style="--layer-color:#14518C">
-<h2 class="layer-title">L1 · 芯片与计算架构</h2>
-<p class="layer-role">为计算生物学设计领域专用处理器——从指令集到综合验证的完整芯片工程</p>
+<section class="section-panel reveal" id="layer-l1-chip" style="--layer-color:#fb7185;--panel-from:#2a0f1a;--panel-to:#170a10;">
+<p class="section-kicker">01 · 能力层</p>
+<h2 class="section-title">L1 · 芯片与计算架构</h2>
+<p class="section-sub">为计算生物学设计领域专用处理器——从指令集到综合验证的完整芯片工程</p>
 <div class="card-grid">
-<a class="project-card" href="/projects/rvdon/">
-<div class="card-head"><span class="card-name">RVDon</span><span class="sponsor-badge" title="开源组件已完成，寻求 FPGA 实物验证与流片的资金支持。">◈ 寻求赞助</span></div>
+<a class="project-card reveal" href="/projects/rvdon/">
+<div>
+<div class="card-top"><span class="card-name">RVDon</span><span class="sponsor-badge" title="开源组件已完成，寻求 FPGA 实物验证与流片的资金支持。">◈ 寻求赞助</span></div>
 <p class="card-one-liner">RISC-V 领域专用开放节点——为 AlphaFold3 / Protenix Pairformer 做硬件加速的 GPGPU 扩展</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">芯片与 EDA</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/dna-squarewave-encoding/">
-<div class="card-head"><span class="card-name">0A4 方波碱基编码</span></div>
+<a class="project-card reveal" href="/projects/dna-squarewave-encoding/">
+<div>
+<div class="card-top"><span class="card-name">0A4 方波碱基编码</span></div>
 <p class="card-one-liner">IUPAC 碱基 → 方波 → XNOR + POPCOUNT——matmul-free 基因组计算原语</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">芯片与 EDA</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/baidu-paddle-adaptation/">
-<div class="card-head"><span class="card-name">百度飞桨生态适配</span></div>
+<a class="project-card reveal" href="/projects/baidu-paddle-adaptation/">
+<div>
+<div class="card-top"><span class="card-name">百度飞桨生态适配</span></div>
 <p class="card-one-liner">四层生物计算能力 × PaddleHelix / 昆仑芯 XPU / 星河社区 AI Studio 的生态对接</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">芯片与 EDA</span>
 <span class="status st-development">● 建设中</span>
@@ -74,58 +116,71 @@
 </div>
 </section>
 
-<section class="layer-section" id="layer-infra" style="--layer-color:#C0392B">
-<h2 class="layer-title">INFRA · 基础设施</h2>
-<p class="layer-role">推理引擎、检索、算力调度——芯片能力的出口，模型能力的地基</p>
+<section class="section-panel reveal" id="layer-infra" style="--layer-color:#818cf8;--panel-from:#0d1430;--panel-to:#080d1f;">
+<p class="section-kicker">02 · 能力层</p>
+<h2 class="section-title">INFRA · 基础设施</h2>
+<p class="section-sub">推理引擎、检索、算力调度——芯片能力的出口，模型能力的地基</p>
 <div class="card-grid">
-<a class="project-card" href="/projects/instabox-fleet/">
-<div class="card-head"><span class="card-name">Instabox 算力舰队</span></div>
+<a class="project-card reveal" href="/projects/instabox-fleet/">
+<div>
+<div class="card-top"><span class="card-name">Instabox 算力舰队</span></div>
 <p class="card-one-liner">9 台美西边缘算力节点 + Tailscale 组网 + 公网 https 发布端口的分布式工具服务底座</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">数据与检索基础设施</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-ai-api-service/">
-<div class="card-head"><span class="card-name">分布式 LLM API 网关</span></div>
+<a class="project-card reveal" href="/projects/divo-ai-api-service/">
+<div>
+<div class="card-top"><span class="card-name">分布式 LLM API 网关</span></div>
 <p class="card-one-liner">New API 多节点分布式 LLM 网关——统一鉴权、渠道冗余、会话记录与成本归集</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">数据与检索基础设施</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/independentmcps/">
-<div class="card-head"><span class="card-name">独立 MCP Server 集</span></div>
+<a class="project-card reveal" href="/projects/independentmcps/">
+<div>
+<div class="card-top"><span class="card-name">独立 MCP Server 集</span></div>
 <p class="card-one-liner">28 个遵循「1 Agent : 1 MCP : N A2A」的独立 MCP 工具仓（Streamable HTTP）</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">数据与检索基础设施</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-hybrid-search/">
-<div class="card-head"><span class="card-name">DiVo Hybrid Search</span></div>
+<a class="project-card reveal" href="/projects/divo-hybrid-search/">
+<div>
+<div class="card-top"><span class="card-name">DiVo Hybrid Search</span></div>
 <p class="card-one-liner">OpenSearch + BGE-M3 的统一混合检索服务（4 surface / 4 表面架构）</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">数据与检索基础设施</span>
 <span class="status st-maintained">● 维护中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-opensearch-code-rag/">
-<div class="card-head"><span class="card-name">代码向量库</span></div>
+<a class="project-card reveal" href="/projects/divo-opensearch-code-rag/">
+<div>
+<div class="card-top"><span class="card-name">代码向量库</span></div>
 <p class="card-one-liner">per-repo 代码向量嵌入：BGE-M3 + 符号级 chunking + 摄入/查询/快照</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">数据与检索基础设施</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-timesfm-base/">
-<div class="card-head"><span class="card-name">TimesFM 时序预测服务</span></div>
+<a class="project-card reveal" href="/projects/divo-timesfm-base/">
+<div>
+<div class="card-top"><span class="card-name">TimesFM 时序预测服务</span></div>
 <p class="card-one-liner">Google TimesFM（ICML 2024）的服务化封装——任意规律波动数值的零样本预测</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">AI 模型与训练</span>
 <span class="status st-maintained">● 维护中</span>
@@ -134,49 +189,60 @@
 </div>
 </section>
 
-<section class="layer-section" id="layer-l2-model" style="--layer-color:#1E8449">
-<h2 class="layer-title">L2 · 模型与训练</h2>
-<p class="layer-role">自研与微调的生物模型、生成模型与 LLM 训练底座</p>
+<section class="section-panel reveal" id="layer-l2-model" style="--layer-color:#2dd4bf;--panel-from:#06201f;--panel-to:#041312;">
+<p class="section-kicker">03 · 能力层</p>
+<h2 class="section-title">L2 · 模型与训练</h2>
+<p class="section-sub">自研与微调的生物模型、生成模型与 LLM 训练底座</p>
 <div class="card-grid">
-<a class="project-card" href="/projects/bio-folding-core/">
-<div class="card-head"><span class="card-name">生物折叠计算核心</span><span class="sponsor-badge" title="折叠计算吃 GPU——寻求算力支持以扩大验证规模。">◈ 寻求赞助</span></div>
+<a class="project-card reveal" href="/projects/bio-folding-core/">
+<div>
+<div class="card-top"><span class="card-name">生物折叠计算核心</span><span class="sponsor-badge" title="折叠计算吃 GPU——寻求算力支持以扩大验证规模。">◈ 寻求赞助</span></div>
 <p class="card-one-liner">boltzgen 预测与反向折叠框架，肽段 / 锌指靶向设计实例与训练验证集</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">生物计算管线</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-dsrd/">
-<div class="card-head"><span class="card-name">LLM 训练底座</span></div>
+<a class="project-card reveal" href="/projects/divo-dsrd/">
+<div>
+<div class="card-top"><span class="card-name">LLM 训练底座</span></div>
 <p class="card-one-liner">剪枝 → 蒸馏 → 后训练的 LLM 训练与微调底座</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">AI 模型与训练</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-distillation/">
-<div class="card-head"><span class="card-name">模型蒸馏与后训练</span></div>
+<a class="project-card reveal" href="/projects/divo-distillation/">
+<div>
+<div class="card-top"><span class="card-name">模型蒸馏与后训练</span></div>
 <p class="card-one-liner">模型蒸馏 + 后训练工程，配套开源《精馏手册》</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">AI 模型与训练</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/pixelpx/">
-<div class="card-head"><span class="card-name">PixelPX 世界模型</span></div>
+<a class="project-card reveal" href="/projects/pixelpx/">
+<div>
+<div class="card-top"><span class="card-name">PixelPX 世界模型</span></div>
 <p class="card-one-liner">从光变化中涌现 3D 结构的像素风图像 / 世界生成模型</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">AI 模型与训练</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/medical-imaging-appliance/">
-<div class="card-head"><span class="card-name">医学影像模型一体机</span><span class="sponsor-badge" title="寻求临床合作与首台样机资金。">◈ 寻求赞助</span></div>
+<a class="project-card reveal" href="/projects/medical-imaging-appliance/">
+<div>
+<div class="card-top"><span class="card-name">医学影像模型一体机</span><span class="sponsor-badge" title="寻求临床合作与首台样机资金。">◈ 寻求赞助</span></div>
 <p class="card-one-liner">医学影像模型 appliance——交钥匙影像 AI 整机，EIC 融资标的同航道</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">AI 模型与训练</span>
 <span class="status st-maintained">● 维护中</span>
@@ -185,148 +251,181 @@
 </div>
 </section>
 
-<section class="layer-section" id="layer-l3-agent" style="--layer-color:#B9770E">
-<h2 class="layer-title">L3 · Agent 与平台</h2>
-<p class="layer-role">让 AI 工程师真正干活的方法论、协议与平台体系</p>
+<section class="section-panel reveal" id="layer-l3-agent" style="--layer-color:#22d3ee;--panel-from:#0b1e30;--panel-to:#071322;">
+<p class="section-kicker">04 · 能力层</p>
+<h2 class="section-title">L3 · Agent 与平台</h2>
+<p class="section-sub">让 AI 工程师真正干活的方法论、协议与平台体系</p>
 <div class="card-grid">
-<a class="project-card" href="/projects/vibe-agents/">
-<div class="card-head"><span class="card-name">Vibe Agents</span></div>
+<a class="project-card reveal" href="/projects/vibe-agents/">
+<div>
+<div class="card-top"><span class="card-name">Vibe Agents</span></div>
 <p class="card-one-liner">AI 工程师集群的运行方法论与规则资产本体——一条 rules 可能挽救一个工程项目</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Agent 与自动化</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/agents-matrix/">
-<div class="card-head"><span class="card-name">Agents Matrix 工作空间</span></div>
+<a class="project-card reveal" href="/projects/agents-matrix/">
+<div>
+<div class="card-top"><span class="card-name">Agents Matrix 工作空间</span></div>
 <p class="card-one-liner">「1 Agent : 1 MCP : N A2A」的 agent 工作空间矩阵，正收敛为对外交割矩阵</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Agent 与自动化</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-a2a/">
-<div class="card-head"><span class="card-name">DiVo A2A</span></div>
+<a class="project-card reveal" href="/projects/divo-a2a/">
+<div>
+<div class="card-top"><span class="card-name">DiVo A2A</span></div>
 <p class="card-one-liner">Agent-to-Agent 协议服务：发现、委派与结算（JSON-RPC + Cloudflare 边缘）</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Agent 与自动化</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-agent-platform/">
-<div class="card-head"><span class="card-name">Agent 治理平台</span></div>
+<a class="project-card reveal" href="/projects/divo-agent-platform/">
+<div>
+<div class="card-top"><span class="card-name">Agent 治理平台</span></div>
 <p class="card-one-liner">Agent 治理 + Workspace + MCP Gateway 的企业级平台架构</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Agent 与自动化</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-cli/">
-<div class="card-head"><span class="card-name">DiVo 统一控制 CLI</span></div>
+<a class="project-card reveal" href="/projects/divo-cli/">
+<div>
+<div class="card-top"><span class="card-name">DiVo 统一控制 CLI</span></div>
 <p class="card-one-liner">Agent-First 全域中控 CLI——意图搜索、自描述 Schema、--json、dry-run 预演</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Agent 与自动化</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-external-info-hub/">
-<div class="card-head"><span class="card-name">外部信息获取 Hub</span></div>
+<a class="project-card reveal" href="/projects/divo-external-info-hub/">
+<div>
+<div class="card-top"><span class="card-name">外部信息获取 Hub</span></div>
 <p class="card-one-liner">逆向 API 优先的外部信息获取体系——无公开 API 的站点也能稳定抽取结构化数据</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">数据与检索基础设施</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/kill-ai-slop/">
-<div class="card-head"><span class="card-name">Kill AI Slop</span></div>
+<a class="project-card reveal" href="/projects/kill-ai-slop/">
+<div>
+<div class="card-top"><span class="card-name">Kill AI Slop</span></div>
 <p class="card-one-liner">学术去 AI 痕迹——强 LLM + 强 Agent + 专项清洗 MCP 的 deslop 工具链</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Agent 与自动化</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/deep-research-matrix/">
-<div class="card-head"><span class="card-name">深研 Agent 矩阵</span><span class="sponsor-badge" title="深研矩阵常年吃 GPU——寻求算力支持。">◈ 寻求赞助</span></div>
+<a class="project-card reveal" href="/projects/deep-research-matrix/">
+<div>
+<div class="card-top"><span class="card-name">深研 Agent 矩阵</span><span class="sponsor-badge" title="深研矩阵常年吃 GPU——寻求算力支持。">◈ 寻求赞助</span></div>
 <p class="card-one-liner">每领域一个深研 Agent：自带数据集与数据库的文献综述→实验设计→论文生成闭环</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Agent 与自动化</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/ecom-agent-system/">
-<div class="card-head"><span class="card-name">电商自动化 Agent 体系</span></div>
+<a class="project-card reveal" href="/projects/ecom-agent-system/">
+<div>
+<div class="card-top"><span class="card-name">电商自动化 Agent 体系</span></div>
 <p class="card-one-liner">上架 → 询盘 → 接单 → 发货 → 售后的全流程自动化 agent 基础设施</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Agent 与自动化</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/investigate-lens/">
-<div class="card-head"><span class="card-name">Investigate Lens</span></div>
+<a class="project-card reveal" href="/projects/investigate-lens/">
+<div>
+<div class="card-top"><span class="card-name">Investigate Lens</span></div>
 <p class="card-one-liner">工作环境资产审计——扫描 → 知识 → 复用的 RAG 审计工具</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">数据与检索基础设施</span>
 <span class="status st-maintained">● 维护中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/agent-foundations/">
-<div class="card-head"><span class="card-name">Agent 平台地基</span></div>
+<a class="project-card reveal" href="/projects/agent-foundations/">
+<div>
+<div class="card-top"><span class="card-name">Agent 平台地基</span></div>
 <p class="card-one-liner">divocli / webui 平台基础与 PlayGarden 实验场的早期地基</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Agent 与自动化</span>
 <span class="status st-archived">● 已归档</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-drone-sim-runtime/">
-<div class="card-head"><span class="card-name">无人机仿真运行时</span></div>
+<a class="project-card reveal" href="/projects/divo-drone-sim-runtime/">
+<div>
+<div class="card-top"><span class="card-name">无人机仿真运行时</span></div>
 <p class="card-one-liner">PX4 SITL + QGC noVNC + MAVLink Sidecar 的开箱即用仿真基础设施</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">机器人与仿真</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/robotics-program/">
-<div class="card-head"><span class="card-name">DiVo Robotics 机器人底座</span><span class="sponsor-badge" title="寻求硬件合作与样机资金。">◈ 寻求赞助</span></div>
+<a class="project-card reveal" href="/projects/robotics-program/">
+<div>
+<div class="card-top"><span class="card-name">DiVo Robotics 机器人底座</span><span class="sponsor-badge" title="寻求硬件合作与样机资金。">◈ 寻求赞助</span></div>
 <p class="card-one-liner">运动控制 + 感知 + agent 决策的统一机器人底座（C 端陪伴硬件 / B 端工业机器人）</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">机器人与仿真</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/zero-trust-platform/">
-<div class="card-head"><span class="card-name">零信任外包平台</span></div>
+<a class="project-card reveal" href="/projects/zero-trust-platform/">
+<div>
+<div class="card-top"><span class="card-name">零信任外包平台</span></div>
 <p class="card-one-liner">Agent 接单 + 执行 + 交付的 AAAS 系统，Web 只展示进度</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Agent 与自动化</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-docforge/">
-<div class="card-head"><span class="card-name">DiVo DocForge</span></div>
+<a class="project-card reveal" href="/projects/divo-docforge/">
+<div>
+<div class="card-top"><span class="card-name">DiVo DocForge</span></div>
 <p class="card-one-liner">文档生成 AAAS</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Agent 与自动化</span>
 <span class="status st-maintained">● 维护中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-chat/">
-<div class="card-head"><span class="card-name">DiVo Chat</span></div>
+<a class="project-card reveal" href="/projects/divo-chat/">
+<div>
+<div class="card-top"><span class="card-name">DiVo Chat</span></div>
 <p class="card-one-liner">AI 对话 AAAS（已归档，代码保留）</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Agent 与自动化</span>
 <span class="status st-archived">● 已归档</span>
@@ -335,256 +434,313 @@
 </div>
 </section>
 
-<section class="layer-section" id="layer-l4-service" style="--layer-color:#6C3483">
-<h2 class="layer-title">L4 · 服务与产品</h2>
-<p class="layer-role">干计算管线、Web 产品与对外交付——能力栈的最终出口</p>
+<section class="section-panel reveal" id="layer-l4-service" style="--layer-color:#34d399;--panel-from:#071f1e;--panel-to:#040f12;">
+<p class="section-kicker">05 · 能力层</p>
+<h2 class="section-title">L4 · 服务与产品</h2>
+<p class="section-sub">干计算管线、Web 产品与对外交付——能力栈的最终出口</p>
 <div class="card-grid">
-<a class="project-card" href="/projects/divo-cmc-ai/">
-<div class="card-head"><span class="card-name">DiVo CMC AI</span><span class="sponsor-badge" title="寻求药企 CMC 合作场景与工艺数据。">◈ 寻求赞助</span></div>
+<a class="project-card reveal" href="/projects/divo-cmc-ai/">
+<div>
+<div class="card-top"><span class="card-name">DiVo CMC AI</span><span class="sponsor-badge" title="寻求药企 CMC 合作场景与工艺数据。">◈ 寻求赞助</span></div>
 <p class="card-one-liner">CMC（制剂工艺）智能优化平台——干计算管线向药物研发体系的 pre 工业化延伸</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">生物计算管线</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divoprotein/">
-<div class="card-head"><span class="card-name">DiVoProtein</span></div>
+<a class="project-card reveal" href="/projects/divoprotein/">
+<div>
+<div class="card-top"><span class="card-name">DiVoProtein</span></div>
 <p class="card-one-liner">14 条蛋白质工程管线、43 个工具的自研干计算管线体系</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">生物计算管线</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/longlife/">
-<div class="card-head"><span class="card-name">冻龄长寿管线</span></div>
+<a class="project-card reveal" href="/projects/longlife/">
+<div>
+<div class="card-top"><span class="card-name">冻龄长寿管线</span></div>
 <p class="card-one-liner">12 条长寿蛋白质管线（人类线已停止，作为能力证明保留）</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">生物计算管线</span>
 <span class="status st-archived">● 已归档</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/drli-wensheng/">
-<div class="card-head"><span class="card-name">蛋白质工程 · 罗非鱼 NPY</span></div>
+<a class="project-card reveal" href="/projects/drli-wensheng/">
+<div>
+<div class="card-top"><span class="card-name">蛋白质工程 · 罗非鱼 NPY</span></div>
 <p class="card-one-liner">罗非鱼 NPY / 受体蛋白质工程与 Protenix 预测</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">生物计算管线</span>
 <span class="status st-maintained">● 维护中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/asparaginase/">
-<div class="card-head"><span class="card-name">L-天冬酰胺酶工程</span></div>
+<a class="project-card reveal" href="/projects/asparaginase/">
+<div>
+<div class="card-top"><span class="card-name">L-天冬酰胺酶工程</span></div>
 <p class="card-one-liner">酶工程与分子对接——L-天冬酰胺酶改造</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">生物计算管线</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/neoantigen/">
-<div class="card-head"><span class="card-name">肿瘤新抗原管线</span><span class="sponsor-badge" title="寻求共同创业 / 联合开发伙伴。">◈ 寻求赞助</span></div>
+<a class="project-card reveal" href="/projects/neoantigen/">
+<div>
+<div class="card-top"><span class="card-name">肿瘤新抗原管线</span><span class="sponsor-badge" title="寻求共同创业 / 联合开发伙伴。">◈ 寻求赞助</span></div>
 <p class="card-one-liner">对标 Moderna mRNA-4157 III 期工业标准的全流程交钥匙干计算管线</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">生物计算管线</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/early-bio-explorations/">
-<div class="card-head"><span class="card-name">早期生信探索（归档）</span></div>
+<a class="project-card reveal" href="/projects/early-bio-explorations/">
+<div>
+<div class="card-top"><span class="card-name">早期生信探索（归档）</span></div>
 <p class="card-one-liner">0A1 / 0F / 旧算法与模型优化等早期探索的合并归档</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">生物计算管线</span>
 <span class="status st-archived">● 已归档</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/cropgenome/">
-<div class="card-head"><span class="card-name">作物基因组</span></div>
+<a class="project-card reveal" href="/projects/cropgenome/">
+<div>
+<div class="card-top"><span class="card-name">作物基因组</span></div>
 <p class="card-one-liner">S2 植物育种唯一载体——作物基因组管线</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">基因组与育种</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/livestock-breeding/">
-<div class="card-head"><span class="card-name">畜牧育种计算</span><span class="sponsor-badge" title="寻求育种数据与产业合作。">◈ 寻求赞助</span></div>
+<a class="project-card reveal" href="/projects/livestock-breeding/">
+<div>
+<div class="card-top"><span class="card-name">畜牧育种计算</span><span class="sponsor-badge" title="寻求育种数据与产业合作。">◈ 寻求赞助</span></div>
 <p class="card-one-liner">S2 动物育种方向载体——育种数字孪生</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">基因组与育种</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/virtual-cell-contest/">
-<div class="card-head"><span class="card-name">虚拟细胞竞赛 VCC2026</span><span class="sponsor-badge" title="23G 数据建模吃算力——寻求 GPU 支持。">◈ 寻求赞助</span></div>
+<a class="project-card reveal" href="/projects/virtual-cell-contest/">
+<div>
+<div class="card-top"><span class="card-name">虚拟细胞竞赛 VCC2026</span><span class="sponsor-badge" title="23G 数据建模吃算力——寻求 GPU 支持。">◈ 寻求赞助</span></div>
 <p class="card-one-liner">HPA 压力汤容器建模主战场——23G 数据的 GTA 矩阵虚拟细胞建模</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">虚拟细胞与胚胎</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/virtual-embryo-contest/">
-<div class="card-head"><span class="card-name">虚拟胚胎竞赛 2026</span></div>
+<a class="project-card reveal" href="/projects/virtual-embryo-contest/">
+<div>
+<div class="card-top"><span class="card-name">虚拟胚胎竞赛 2026</span></div>
 <p class="card-one-liner">虚拟胚胎竞赛平行线（调研存档就绪，暂缓状态）</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">虚拟细胞与胚胎</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/wangjueju-cn/">
-<div class="card-head"><span class="card-name">wangjueju.cn 主站</span></div>
+<a class="project-card reveal" href="/projects/wangjueju-cn/">
+<div>
+<div class="card-top"><span class="card-name">wangjueju.cn 主站</span></div>
 <p class="card-one-liner">12 语硬实力门户：五层范式 + GAO（AI 可发现性）+ MCP Server</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/jueju-portal-apps/">
-<div class="card-head"><span class="card-name">前端应用群</span></div>
+<a class="project-card reveal" href="/projects/jueju-portal-apps/">
+<div>
+<div class="card-top"><span class="card-name">前端应用群</span></div>
 <p class="card-one-liner">wangjueju.cn 前端按内容专栏原子化拆分的约 25 个应用</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/portal-development-service/">
-<div class="card-head"><span class="card-name">出海门户开发服务</span></div>
+<a class="project-card reveal" href="/projects/portal-development-service/">
+<div>
+<div class="card-top"><span class="card-name">出海门户开发服务</span></div>
 <p class="card-one-liner">五层范式 + 12 语国际化 + GAO 的整站开发服务</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/gaokao/">
-<div class="card-head"><span class="card-name">DiVo Gaokao</span></div>
+<a class="project-card reveal" href="/projects/gaokao/">
+<div>
+<div class="card-top"><span class="card-name">DiVo Gaokao</span></div>
 <p class="card-one-liner">高考志愿智能推荐——2991 高校 × 458 万+ 录取线 × 三阶段概率融合</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/liuxueguwen/">
-<div class="card-head"><span class="card-name">留学顾问（归档）</span></div>
+<a class="project-card reveal" href="/projects/liuxueguwen/">
+<div>
+<div class="card-top"><span class="card-name">留学顾问（归档）</span></div>
 <p class="card-one-liner">AI 留学咨询系统（2026-08 停用，代码保留）</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-archived">● 已归档</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/xueba/">
-<div class="card-head"><span class="card-name">学霸留学</span></div>
+<a class="project-card reveal" href="/projects/xueba/">
+<div>
+<div class="card-top"><span class="card-name">学霸留学</span></div>
 <p class="card-one-liner">留学工具站</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-maintained">● 维护中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/llmcertor/">
-<div class="card-head"><span class="card-name">LLMCertor</span></div>
+<a class="project-card reveal" href="/projects/llmcertor/">
+<div>
+<div class="card-top"><span class="card-name">LLMCertor</span></div>
 <p class="card-one-liner">LLM 证书服务</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-maintained">● 维护中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-artkit/">
-<div class="card-head"><span class="card-name">DiVoArtKit</span></div>
+<a class="project-card reveal" href="/projects/divo-artkit/">
+<div>
+<div class="card-top"><span class="card-name">DiVoArtKit</span></div>
 <p class="card-one-liner">AI 艺术工具</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-maintained">● 维护中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/open-house-poster/">
-<div class="card-head"><span class="card-name">Open House 海报生成</span></div>
+<a class="project-card reveal" href="/projects/open-house-poster/">
+<div>
+<div class="card-top"><span class="card-name">Open House 海报生成</span></div>
 <p class="card-one-liner">活动 Open House 海报自动生成</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-maintained">● 维护中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-xbbg-api/">
-<div class="card-head"><span class="card-name">金融数据 API</span></div>
+<a class="project-card reveal" href="/projects/divo-xbbg-api/">
+<div>
+<div class="card-top"><span class="card-name">金融数据 API</span></div>
 <p class="card-one-liner">金融市场数据 API 服务</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/vaccine-prediction/">
-<div class="card-head"><span class="card-name">疫苗效果 AI 预测（归档）</span></div>
+<a class="project-card reveal" href="/projects/vaccine-prediction/">
+<div>
+<div class="card-top"><span class="card-name">疫苗效果 AI 预测（归档）</span></div>
 <p class="card-one-liner">疫苗效果预测模型（战略停止，资产保留）</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-archived">● 已归档</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/wangjueju-form/">
-<div class="card-head"><span class="card-name">表单收集服务</span></div>
+<a class="project-card reveal" href="/projects/wangjueju-form/">
+<div>
+<div class="card-top"><span class="card-name">表单收集服务</span></div>
 <p class="card-one-liner">4A 顾问第二层：飞书表格需求收集</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/windows-software-suite/">
-<div class="card-head"><span class="card-name">Windows 软件开发集</span></div>
+<a class="project-card reveal" href="/projects/windows-software-suite/">
+<div>
+<div class="card-top"><span class="card-name">Windows 软件开发集</span></div>
 <p class="card-one-liner">桌面软件：语音输入（DiVo-voice-input）等</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-development">● 建设中</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/gen2ai-articles/">
-<div class="card-head"><span class="card-name">gen2ai 公网文章仓</span></div>
+<a class="project-card reveal" href="/projects/gen2ai-articles/">
+<div>
+<div class="card-top"><span class="card-name">gen2ai 公网文章仓</span></div>
 <p class="card-one-liner">wangjueju.cn/gen2ai 公开技术叙事——脱敏模型与管线源码</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/ip-registration-service/">
-<div class="card-head"><span class="card-name">软著与专利注册服务</span></div>
+<a class="project-card reveal" href="/projects/ip-registration-service/">
+<div>
+<div class="card-top"><span class="card-name">软著与专利注册服务</span></div>
 <p class="card-one-liner">软件著作权 / 实用新型注册代理——面向科创加分与职称评审的按需组装交付</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">Web 与数字产品</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/divo-en-joy/">
-<div class="card-head"><span class="card-name">DiVo En Joy（Minecraft）</span></div>
+<a class="project-card reveal" href="/projects/divo-en-joy/">
+<div>
+<div class="card-top"><span class="card-name">DiVo En Joy（Minecraft）</span></div>
 <p class="card-one-liner">Minecraft 编程学习平台 + 社区服务器</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">生活与社区</span>
 <span class="status st-active">● 活跃</span>
 </div>
 </a>
 
-<a class="project-card" href="/projects/music-station/">
-<div class="card-head"><span class="card-name">音乐站</span></div>
+<a class="project-card reveal" href="/projects/music-station/">
+<div>
+<div class="card-top"><span class="card-name">音乐站</span></div>
 <p class="card-one-liner">Jellyfin 自托管音乐流媒体</p>
+</div>
 <div class="card-meta">
 <span class="field-tag">生活与社区</span>
 <span class="status st-maintained">● 维护中</span>
@@ -592,14 +748,16 @@
 </a>
 </div>
 </section>
-
-
 </main>
 <footer class="site-footer">
-<div class="container">
-<p>© 2026 wangjueju · DiVo Gen²AI — Understanding is All You Need</p>
-<p class="footer-note">本站由 data/projects.yaml 单一数据源经 build.py 生成。</p>
+<div class="footer-links">
+© 2026 wangjueju · DiVo Gen²AI — Understanding is All You Need ·
+<a href="https://wangjueju.cn">wangjueju.cn</a> ·
+<a href="/preface.html">总序</a> ·
+<a href="https://github.com/sealionking">GitHub</a>
 </div>
+<p class="footer-note">本站由 data/projects.yaml 单一数据源经 build.py 生成 · 深蓝设计语言照搬 wangjueju-pubentry</p>
 </footer>
+<script src="/assets/script.js"></script>
 </body>
 </html>
