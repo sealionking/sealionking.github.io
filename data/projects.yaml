@@ -82,8 +82,8 @@ books:
     vol_zh: VOL I · 经济与社会
     vol_en: VOL I · Economy & Society
     cip: CIP 45.06
-    status_zh: 全书落盘
-    status_en: Complete on disk
+    status_zh: KDP 出版
+    status_en: KDP published
     title_zh: 《F_damage：价格损益因子理论》
     title_en: "F_damage: The Price Damage-Gain Factor Theory"
     desc_zh: 理解人与社会及历史——推翻新古典一般均衡假说，挖出超市场损益场与种内结构（Ss）阶级分裂动力学，重构人民币应然汇率与购买力平价。
@@ -92,8 +92,8 @@ books:
     vol_zh: VOL II · 意识起源
     vol_en: VOL II · Origin of Consciousness
     cip: CIP 42.27
-    status_zh: 全书落盘
-    status_en: Complete on disk
+    status_zh: KDP 出版
+    status_en: KDP published
     title_zh: 《意识之生命能动性的结构进化范式导论》
     title_en: A Structural-Evolutionary Introduction to the Life Agency of Consciousness
     desc_zh: 理解人自身想法的起源——存在先于意识，结构先于能动性；阐明物质代谢约束下的能动性分级，击碎纯软件 AI 的意识迷思。
@@ -102,8 +102,8 @@ books:
     vol_zh: VOL III · 神经病理
     vol_en: VOL III · Neuropathology
     cip: CIP 26.15
-    status_zh: 全书落盘
-    status_en: Complete on disk
+    status_zh: KDP 出版
+    status_en: KDP published
     title_zh: 《精神障碍之遗传突变发育代谢及社会环境因素互作原理》
     title_en: Principles of Gene-Development-Metabolism-Environment Interplay in Mental Disorders
     desc_zh: 人的神经中枢与心理行为的生理基础——抽空心理玄学安慰，将精神障碍还原为神经线粒体能量代谢衰竭与连接组微环路电磁动力学多尺度级联崩溃。
@@ -132,8 +132,8 @@ books:
     vol_zh: VOL VI · 宇宙空间物理
     vol_en: VOL VI · Cosmology & Space Physics
     cip: CIP 40.08 / 27.01
-    status_zh: 完稿落盘 · 简繁 + 附录（旧五维理论归档）
-    status_en: Complete on disk · zh/zh-TW + appendices (legacy 5D theory archived)
+    status_zh: KDP 出版 · 简繁 + 附录（旧五维理论归档）
+    status_en: KDP published · zh/zh-TW + appendices (legacy 5D theory archived)
     title_zh: 《四维空间宇宙理论》
     title_en: The Four-Dimensional Space Universe Theory
     desc_zh: 剔除暗物质暗能量与光速不变执念——创立黑洞空间外翻平衡假说、三维自循环呼吸系统与四维收缩体/膨胀体林奈分类法。
@@ -150,23 +150,23 @@ projects:
     field: writing-thought
     status: active
     tags: [核心, 原创, KDP 出版]
-    one_liner_zh: 六部原创理论专著——团队最具原创性、脑力投入最重的核心项目，五部已亚马逊 KDP 出版
-    one_liner_en: Six original theoretical monographs — the team's most original and intellectually invested core project; five published on Amazon KDP
+    one_liner_zh: 六部原创理论专著——团队最具原创性、脑力投入最重的核心项目，六部全部亚马逊 KDP 出版
+    one_liner_en: Six original theoretical monographs — the team's most original and intellectually invested core project; all six published on Amazon KDP
     description_zh: >-
       「重要的是理解世界，而不是改造世界。」六部小册子、六个层面——经济与社会、意识、神经、政治哲学、生命本质、宇宙物理，
       构成从群体到个体的理解图谱。作者 AI骑师觉菊 + Grok；人机共创作：人类作者负责核心理论框架、全书结构与逻辑链、
-      关键判断与最终审校，AI 负责文献检索、学术细节与初稿打磨。五部已在亚马逊 KDP 出版，
-      《四维空间宇宙理论》完稿落盘；F_damage 配有英 / 日 / 韩 / 法多语版。著之笔墨皆文章。
+      关键判断与最终审校，AI 负责文献检索、学术细节与初稿打磨。六部全部已在亚马逊 KDP 出版，
+      F_damage 配有英 / 日 / 韩 / 法多语版。著之笔墨皆文章。
     description_en: >-
       "What matters is understanding the world, not transforming it." Six booklets across six planes —
       economy & society, consciousness, neurology, political philosophy, the physics of life, and cosmology —
       forming an atlas of understanding from the collective down to the individual. By AI Jockey Jueju + Grok;
       human-AI co-creation: the human author owns the core theoretical framework, book structure, logical
       chains, key judgments, and final review, while AI handles literature retrieval, academic detail, and
-      draft polishing. Five volumes are published on Amazon KDP, the Four-Dimensional Space Universe Theory
-      is complete on disk, and F_damage ships in English, Japanese, Korean, and French.
+      draft polishing. All six volumes are published on Amazon KDP, and F_damage ships in English,
+      Japanese, Korean, and French.
     highlights:
-      - {zh: 六部全书落盘，五部亚马逊 KDP 出版, en: All six volumes on disk; five published on Amazon KDP}
+      - {zh: 六部全部亚马逊 KDP 出版, en: All six volumes published on Amazon KDP}
       - {zh: F_damage 英 / 日 / 韩 / 法多语版本, en: F_damage in EN / JA / KR / FR editions}
       - {zh: 人机共创作：人类持有核心框架与终审, en: "Human-AI co-creation: the human owns framework and final review"}
       - {zh: 总序——重要的是理解世界，而不是改造世界, en: "Preface: understand the world, not transform it"}

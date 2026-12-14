@@ -7,9 +7,9 @@
 self_evals:
   understanding-hexalogy:
     zh: |-
-      这是我脑力投入最重、最具原创性的项目，全部工程的理论源头。六部书从经济、意识、神经、政治、生命物理到宇宙，是我亲手搭的框架、亲手定的逻辑链、亲手下的判断——AI 只是检索和打磨工具。工程做得再深，也只是在给这套理解体系打工。短板是传播：写完五部只在小圈子里流转，国际出版与译介还没真正铺开。
+      这是我脑力投入最重、最具原创性的项目，全部工程的理论源头。六部书从经济、意识、神经、政治、生命物理到宇宙，是我亲手搭的框架、亲手定的逻辑链、亲手下的判断——AI 只是检索和打磨工具。工程做得再深，也只是在给这套理解体系打工。短板是传播：写完的六部只在小圈子里流转，国际出版与译介还没真正铺开。
     en: |-
-      My most intellectually invested and original work — the theoretical source of everything else we build. Across six volumes I own the frameworks, the logical chains, and the judgments; AI was only a retrieval and polishing tool. Every deep engineering project below ultimately works for this system. The weakness is reach: five published volumes still circulate in a small circle; international publishing and translation remain untapped.
+      My most intellectually invested and original work — the theoretical source of everything else we build. Across six volumes I own the frameworks, the logical chains, and the judgments; AI was only a retrieval and polishing tool. Every deep engineering project below ultimately works for this system. The weakness is reach: six published volumes still circulate in a small circle; international publishing and translation remain untapped.
   rvdon:
     zh: |-
       全国没几个人能独立走通的路线：51K 行 RTL、28nm 时序收敛、第三方验证的 MC 集成，全套亲手做下来。指令集设计是这套东西的灵魂——把 matmul-free 注意力直接下沉到硬件，这个想法本身就是护城河。卡在最后一步：没有 FPGA 实测和流片资金，所有指标都停在仿真与综合报告上，这是它现在唯一的短板。
