@@ -1,0 +1,312 @@
+# =============================================================================
+# dev.wangjueju.cn 项目自评 — 每个项目一条，第一人称
+# 键 = data/projects.yaml 里的项目 id。zh/en 双语。
+# 运行 build.py 时合并渲染到项目页 SELF-REVIEW 栏目。
+# =============================================================================
+
+self_evals:
+  understanding-hexalogy:
+    zh: |-
+      这是我脑力投入最重、最具原创性的项目，全部工程的理论源头。六部书从经济、意识、神经、政治、生命物理到宇宙，是我亲手搭的框架、亲手定的逻辑链、亲手下的判断——AI 只是检索和打磨工具。工程做得再深，也只是在给这套理解体系打工。短板是传播：写完五部只在小圈子里流转，国际出版与译介还没真正铺开。
+    en: |-
+      My most intellectually invested and original work — the theoretical source of everything else we build. Across six volumes I own the frameworks, the logical chains, and the judgments; AI was only a retrieval and polishing tool. Every deep engineering project below ultimately works for this system. The weakness is reach: five published volumes still circulate in a small circle; international publishing and translation remain untapped.
+  rvdon:
+    zh: |-
+      全国没几个人能独立走通的路线：51K 行 RTL、28nm 时序收敛、第三方验证的 MC 集成，全套亲手做下来。指令集设计是这套东西的灵魂——把 matmul-free 注意力直接下沉到硬件，这个想法本身就是护城河。卡在最后一步：没有 FPGA 实测和流片资金，所有指标都停在仿真与综合报告上，这是它现在唯一的短板。
+    en: |-
+      A route few people in the country can walk end-to-end alone: 51K lines of RTL, 28nm timing closure, third-party-verified MC integration — all done by hand. The ISA design is the soul: sinking matmul-free attention directly into silicon is the moat itself. The one gap: no FPGA validation or tape-out funding yet, so every metric still stops at simulation and synthesis reports.
+  dna-squarewave-encoding:
+    zh: |-
+      小而硬的结案项目：24/24 全矩阵验证、ΔAUC=-0.0018，把序列运算直接映射到自家指令集，芯片和算法在这里真正接上了头。纪律上我给自己打满分——做完就结案、论文待发，不拖着养尾巴。缺的是发表这一口气。
+    en: |-
+      Small and hard, properly closed out: 24/24 full-matrix validation with ΔAUC = -0.0018, mapping sequence operations straight onto our own instructions — where the chip and the algorithms finally meet. Full marks for discipline: finished, closed, paper pending — no lingering tails. What's missing is the publication itself.
+  baidu-paddle-adaptation:
+    zh: |-
+      生态位项目：让我们的生物计算栈吃上国产硬件（昆仑芯）和国产框架（PaddleHelix）。战略价值大于技术深度，RNALens 的 .pdparams PoC 证明了路走得通。推进节奏被主战场拖着，属于"重要但不紧急"的典型。
+    en: |-
+      An ecosystem-positioning project: teaching our bio-computing stack to run on domestic hardware (Kunlun XPU) and frameworks (PaddleHelix). Strategic value exceeds technical depth; the RNALens .pdparams PoC proved the path works. Progress is hostage to the main battlefront — important, never urgent.
+  instabox-fleet:
+    zh: |-
+      薅羊毛基建的主体工程：9 台美西节点从"各自为战"整编成有监控、有任务总线、有自动认领的舰队，这一步让零成本算力从手工作坊变成了基础设施。做得最对的一件事是 480 分钟生命周期管理——别人抱怨沙箱重启，我们把它变成了调度参数。局限是节点规格普遍偏小，重活还是得上云。
+    en: |-
+      The core of our free-tier infrastructure: nine US-west nodes turned from scattered boxes into a fleet with monitoring, a task bus, and automatic claiming — manual-labor free compute became real infrastructure. The smartest move was 480-minute lifecycle management: others curse the sandbox reboots, we turned them into a scheduling parameter. Limits: nodes are mostly small; heavy jobs still need cloud.
+  divo-ai-api-service:
+    zh: |-
+      平台的血液管线，多节点冗余 + 会话记录让全体 AI 工程师随取随用。它不性感，但断一天整个团队停摆，这就是它的价值证明。成本归集和渠道健康度监控还有待细化。
+    en: |-
+      The platform's blood line: multi-node redundancy plus session recording lets every AI engineer draw model calls on demand. Unglamorous — but one day of downtime stalls the whole team, which is its own value proof. Cost attribution and channel health monitoring still need refinement.
+  independentmcps:
+    zh: |-
+      28 个工具仓是团队的手脚，"1 Agent : 1 MCP : N A2A" 的纪律让每个工具可独立演进。正在做的边缘分布迁移（从 core 集中到 9 台 instabox 公网端点）完成后，这套东西就从内部设施升级成可对外交割的服务。长期债：仓多而测试薄，退役节奏要跟上。
+    en: |-
+      28 tool repositories are the team's hands and feet; the "1 Agent : 1 MCP : N A2A" discipline keeps each tool independently evolvable. Once the edge migration (from centralized core to public endpoints across 9 instabox nodes) lands, this turns from internal plumbing into externally deliverable services. Long-term debt: many repos, thin tests; retirement pace must keep up.
+  divo-hybrid-search:
+    zh: |-
+      4 表面架构把文档、代码、运维知识的检索统一进一个服务，BM25 + 向量混合查询在生产里跑了很久，是团队被调用最多的基础设施之一。自评最得意的是权限 grant 的设计——index 级授权让一套服务安全地服务多个 agent。规模上去后的相关性调优还是手工活。
+    en: |-
+      The 4-surface architecture unified document, code, and ops-knowledge retrieval into one service; BM25 + vector hybrid queries have run in production for a long time — one of the most-called pieces of our infrastructure. The design I'm proudest of is the index-level permission grant, letting one service safely serve many agents. Relevance tuning at scale is still handwork.
+  divo-opensearch-code-rag:
+    zh: |-
+      劳动生产率的 P0：每个 repo 一个索引、符号级 chunking，AI 工程师读代码的方式因此改变。ADR 先行把"存储解耦、路由耦合"定死，避免了后面翻烧饼。快照与增量摄入的平衡还没完全自动化。
+    en: |-
+      Productivity P0: one index per repo with symbol-level chunking changed how AI engineers read code. The ADR locked "decoupled storage, coupled routing" up front, saving us from later rework. The snapshot-versus-incremental balance isn't fully automatic yet.
+  divo-timesfm-base:
+    zh: |-
+      用 20% 的力气包了 80% 的时序预测需求：零样本、服务化、upstream 子模块管理干净。它证明了"基础模型服务化"这条路对垂类小需求的高性价比。行业算法层刻意留白，这是定位也是自知。
+    en: |-
+      Twenty percent of the effort covers eighty percent of forecasting needs: zero-shot, served, with cleanly managed upstream submodules. It proves how cost-effective "foundation-model-as-a-service" is for small vertical needs. The domain-algorithm layer is deliberately left blank — that's positioning, and self-knowledge.
+  bio-folding-core:
+    zh: |-
+      绝对核心资产，没有之一。预测和反向折叠双向框架、肽段和锌指的靶向设计实例、配套训练验证集——蛋白质工程的每条管线都从这里发源。它的问题是太核心：吃 GPU、要持续喂数据，偏偏这两个都是我们最缺的。
+    en: |-
+      The absolute core asset, full stop. A bidirectional prediction + inverse-folding framework, targeted design cases in peptides and zinc fingers, with matching training and validation sets — every protein pipeline traces back here. Its problem is being too core: it devours GPU and data, exactly the two things we lack most.
+  divo-dsrd:
+    zh: |-
+      模型线的底座工程，剪枝、蒸馏、后训练的完整管线都在这里孵化。它是战略储备——平时无声，需要自研模型能力时才知道值钱。训练规模受算力限制，目前更多是方法验证而非规模验证。
+    en: |-
+      Foundation engineering for the model line: pruning, distillation, and post-training pipelines all hatch here. It's strategic reserve — silent in peacetime, priceless when we need our own model capability. Training scale is compute-bound; so far it's method validation more than scale validation.
+  divo-distillation:
+    zh: |-
+      「只要你能拿到 LLM API，你都可以精馏」——这个 handbook 把模型崇拜拆掉，换成可执行的工程方法论，开源后的传播价值大于代码本身。配套工程仓保证了方法论不是空谈。版本迭代节奏偏慢，蒸馏配方的新进展没有及时回流。
+    en: |-
+      "As long as you can access an LLM API, you can distill" — the handbook dismantles model worship and replaces it with executable engineering methodology; its open-source spread value exceeds the code itself. The companion engineering repo keeps the methodology honest. Iteration is slow: new distillation recipes aren't flowing back in time.
+  pixelpx:
+    zh: |-
+      从光变化中涌现 3D 结构——这个研究命题本身就有想象力，双仓一体（研发 + 白皮书发布）的组织方式也对。含权重的版本控制做得很干净。当前的短板是训练规模和场景落地都还没铺开，更像一张技术期货。
+    en: |-
+      3D structure emerging from photometric change — the research question itself has imagination, and the dual-repo organization (R&D + whitepaper release) is right. Weight-inclusive version control is clean. The shortfall: neither training scale nor application scenarios have spread yet; it reads like a technology futures contract.
+  medical-imaging-appliance:
+    zh: |-
+      交钥匙整机是硬件能力+模型能力+工程打包的三合一检验，EIC 融资标在同一条航道上。模型包和 eval 报告已经有实体。最大缺口在临床侧：没有医院伙伴，样机资金没着落，这两样不解决就永远是"接近完成"。
+    en: |-
+      A turnkey appliance tests hardware + models + packaging in one go, aligned with the EIC funding track. Model packages and eval reports already exist. The biggest gaps are clinical: without hospital partners and prototype funding it stays forever "almost done".
+  vibe-agents:
+    zh: |-
+      冰山最底下的一块：agents-rules / skills 的规则本体。一条 rules 救活过一个工程项目，这不是比喻是事实。它最反直觉的地方在于价值密度——最不起眼的文本资产，产出比最高。我的原则是底座永不整体开源。
+    en: |-
+      The bottom of the iceberg: the agents-rules / skills corpus. One rule once saved an engineering project — not a metaphor, a fact. Its most counter-intuitive property is value density: the least glamorous text asset with the highest output ratio. My rule: the base never opens as a whole.
+  agents-matrix:
+    zh: |-
+      全体 AI 工程师的家。把工作空间、配置分发、agent 生命周期管起来这件事，做之前是散养，做之后是部队。正在收敛的方向——从内部协作矩阵走向对外交割矩阵——是这套东西真正值钱的终态，现在只走到一半。
+    en: |-
+      Home to every AI engineer. Workspace, config distribution, agent lifecycle: before this it was free-range herding; after, a standing army. The converging direction — from an internal collaboration matrix to an external delivery matrix — is the end state that makes it truly valuable; we're halfway there.
+  divo-a2a:
+    zh: |-
+      agent 的外交协议。JSON-RPC 主线 + Cloudflare Worker 边缘部署，让我们的 agent 能和外部世界对话。三层终态（通信 + 402 结算 + 信任层）设计得清楚，但后两层还在纸面上。先把协议跑通是对的，顺序没乱。
+    en: |-
+      The diplomatic protocol for agents: a JSON-RPC mainline plus Cloudflare Worker edge deployment lets our agents talk to the outside world. The three-layer end state (messaging + 402 settlement + trust) is clearly designed, but the last two layers are still on paper. Getting the protocol running first was right — the order wasn't wrong.
+  divo-agent-platform:
+    zh: |-
+      企业级 agent workspace 的架构答卷：Coder fork + divocli MCP 集成，治理面、工作空间、网关三件套齐了。架构完成度高，但离"有人愿意为它付钱"还差真实客户的打磨。这题的门槛从来不在技术。
+    en: |-
+      The architectural answer to enterprise agent workspaces: a Coder fork with divocli MCP integrations — governance, workspace, and gateway all present. High architectural completeness, but "someone willing to pay" still needs real-customer polishing. The barrier was never technical.
+  divo-cli:
+    zh: |-
+      原创工具里我最满意的一个：把"给 AI agent 用的 CLI 应该长什么样"这件事想透了——意图搜索、自描述 Schema、--json、dry-run，五大原则一个不缺。instabox CLI 的零中继 wrapper（WireGuard 直连、响应缩短 80%）顺手解决了官方中继的痛点。它每天都在被全团队使用，这比任何指标都硬。个人不满：文档增长速度快于命令的收敛速度，该做一轮命令瘦身。
+    en: |-
+      My favorite original tool: it thinks through "what a CLI for AI agents should be" — intent search, self-describing schemas, --json, dry-run; all five pillars present. The zero-relay instabox wrapper (WireGuard direct, 80% faster exec) incidentally killed the official relay's pain points. The whole team uses it daily — harder proof than any metric. My gripe: docs grow faster than commands converge; a slimming pass is due.
+  divo-external-info-hub:
+    zh: |-
+      逆向 API 优先、真实浏览器兜底——这套方法论在 PubPeer 上验证过：没有公开 API 的站点照样抽出结构化数据。"超级高代码工作风格"的代表作。个别数据源的稳定性行为需要持续盯，逆向接口变了就得跟着改。
+    en: |-
+      Reverse-API-first with a real-browser fallback — the methodology was proven on PubPeer: structured extraction even from sites with no public API. A flagship of our high-code workstyle. Some sources need constant watching; when the reverse-engineered endpoint changes, we change with it.
+  kill-ai-slop:
+    zh: |-
+      学术去 AI 痕迹是我们最懂的领域——因为造 AI 的就是我们。检测器和清洗工具共用同一套底层，这是别人抄不走的位置。真正的考验是 slop 模式演化速度：MCP 工具必须持续跟着进化，停一个月就过时。
+    en: |-
+      De-slopping academic writing is the field we understand best — because we're the ones building the AI. Detector and cleaner share the same substrate; that position can't be copied. The real test is the evolution speed of slop patterns: the MCP tooling must keep evolving — one month idle and it's stale.
+  deep-research-matrix:
+    zh: |-
+      每领域一个深研 agent、自带数据集与索引——架构想清楚了，生信五条线也铺开了。它的瓶颈不在代码在算力：矩阵跑起来 GPU 常年满载，这正是它挂着寻求算力徽章的原因。垂直领域的深度决定这套东西的天花板。
+    en: |-
+      One deep-research agent per domain, with built-in datasets and indexes — architecture thought through, five bio lines laid out. The bottleneck isn't code but compute: the matrix runs GPUs hot year-round, which is exactly why it wears the compute badge. Vertical depth sets this system's ceiling.
+  ecom-agent-system:
+    zh: |-
+      零边际产品的销售引擎。把上架到售后整条链自动化的想法在演示层面已经成立，但电商平台的接口风控是猫鼠游戏，稳定性要靠时间磨。它自己也是个可白标出售的产品——这层还有没开发。
+    en: |-
+      The sales engine for zero-marginal products. Listing-to-after-sales automation holds up at demo level, but platform anti-bot measures make it a cat-and-mouse game; stability needs time. The system itself is white-label sellable — that layer is untouched.
+  investigate-lens:
+    zh: |-
+      资产审计的 RAG 工具：扫描、沉淀、支撑复用决策。它最大的价值是逼着我们对自己的家底诚实——多少资产活着、多少在睡，一扫便知。低投入高回报的典范，但检索精度受索引质量制约。
+    en: |-
+      The RAG auditor for our assets: scan, distill, inform reuse decisions. Its greatest value is forcing honesty about our own inventory — how much is alive, how much asleep, one scan tells. A model of low-input high-return, though retrieval precision is bounded by index quality.
+  agent-foundations:
+    zh: |-
+      时代局限的诚实记录：divocli / webui 的起点和 PlayGarden 实验场。作为地基它完成了使命——被更大的体系吸收演进。留着它不是为了用，是为了记住第一块砖长什么样。
+    en: |-
+      An honest record of the era's limits: the divocli / webui starting point and the PlayGarden playground. As a foundation it finished its job — absorbed and evolved into something larger. It stays not for use, but to remember what the first brick looked like.
+  divo-drone-sim-runtime:
+    zh: |-
+      开箱即用的仿真基础设施：PX4 SITL + QGC noVNC + MAVLink sidecar，浏览器直连这套组合把无人机开发的门槛踩得很低。agent 决策进仿真回路是它真正的实验价值。仿真到实机的 gap 还是行业性难题，我们没解决只是绕得比较好。
+    en: |-
+      Ready-to-use simulation infrastructure: PX4 SITL + QGC noVNC + MAVLink sidecar — the combination pushes drone-development barriers very low. Agent decision-making inside the loop is its real experimental value. The sim-to-real gap remains an industry-wide problem; we didn't solve it, we just detour well.
+  robotics-program:
+    zh: |-
+      一个底座两个场景（C 端陪伴硬件 / B 端工业机器人）的战略收敛，比双线各造一遍省一半的力气。运动控制、感知、agent 决策的技术栈在仿真里验证中。硬件是必须过的坎——没有实体，这条线就永远是 PPT 机器人。
+    en: |-
+      One base, two scenarios (consumer companion hardware / industrial robots) — half the effort of building two lines. Motion control, perception, and agent decisions are validating in simulation. Hardware is the mandatory pass: without a physical body, this line stays a PowerPoint robot.
+  zero-trust-platform:
+    zh: |-
+      "agent 接单执行交付、Web 只展示进度"的形态在验证上是成立的，这个产品定义本身就是一次想清楚。P0.5 的安全修复暂缓等 top-level agent，节奏拿捏是对的——半成品平台比没有平台更危险。
+    en: |-
+      "Agents take orders and deliver; the web only shows progress" — the product definition itself was the breakthrough. The P0.5 security fixes wait for the top-level agent; the pacing is right — a half-finished platform is more dangerous than none.
+  divo-docforge:
+    zh: |-
+      文档生成 AAAS，服役多年、稳定低调。它教会团队一件事：文档这种"没人想写"的东西正是自动化的第一等的靶子。功能成熟但界面年代久远，需要一轮翻新。
+    en: |-
+      Document generation as a service — years in duty, stable and quiet. It taught the team one thing: things "nobody wants to write" are first-class automation targets. Feature-mature but visually dated; a refresh is due.
+  divo-chat:
+    zh: |-
+      早期对话服务，完成了它的历史使命后被更大的 agent 体系取代。代码保留是纪律不是留恋。它的教训值钱：做一个 chat 容易，做一个被依赖的 chat 很难。
+    en: |-
+      An early conversational service that finished its historical mission and was superseded by the larger agent system. Keeping the code is discipline, not nostalgia. Its lesson is valuable: building a chat is easy; building a chat that gets depended on is hard.
+  divo-cmc-ai:
+    zh: |-
+      CMC 制剂工艺优化是干计算管线向药物研发体系的纵深一步，贝叶斯优化引擎是真的、开源工具调校是真的。近期主攻原型 + demo + 3D 动画，拿去验证算法开发服务的可售性——这个定位诚实且务实。药企数据和合作场景不落地，就永远停在大模型demo那一层。
+    en: |-
+      CMC formulation-process optimization extends the dry-computation pipelines deep into drug development; the Bayesian engine is real, the curated open tools are real. The near-term play — prototype + demo + 3D animation to validate sellability of algorithm services — is honest and pragmatic. Without pharma data and real scenarios, it stays a model demo.
+  divoprotein:
+    zh: |-
+      14 条管线、43 个工具的家底，蛋白质工程的全部肌肉记忆。S1 转型把 scope 收到动植物育种是冷静的收缩——人类线停了，肌肉还在、还长。管线质量不均：头部几条是工业级，尾部几条是实验室级，该做一轮分级。
+    en: |-
+      14 pipelines and 43 tools — the family silver of protein engineering, all our muscle memory. The S1 pivot rescoping to plant and animal breeding was a calm contraction: the human line stopped, the muscle stays and grows. Quality is uneven: the top pipelines are industrial grade, the tail is bench grade; a tiering pass is due.
+  longlife:
+    zh: |-
+      12 条长寿管线的战场遗迹。战略转型时人类线全停，这一刀切得对——但它证明了我们做管线的能力是可迁移的，冻龄停了，同款管线在育种上复活。归档不是否定。
+    en: |-
+      Battlefield remains of 12 longevity pipelines. Cutting the human line at the strategic pivot was right — but it proved our pipeline capability is portable: the longevity line stopped, and its twin revived in breeding. Archiving is not denial.
+  drli-wensheng:
+    zh: |-
+      罗非鱼 NPY 受体工程——把蛋白质工程打到水产育教的实践。规模不大但方向独特，动物育种计算的一个实证锚点。和 0G 植物线一起构成 S2 双翼。
+    en: |-
+      Tilapia NPY receptor engineering — protein engineering applied to aquaculture breeding. Small scale but a distinct direction, and an empirical anchor for livestock breeding compute. Together with the 0G plant line, it forms the two wings of S2.
+  asparaginase:
+    zh: |-
+      L-天冬酰胺酶的改造与对接评估，酶工程的标准练手——但"标准"不等于简单，活性与稳定性权衡是真实的设计决策。这类项目是管线能力的日常证明。
+    en: |-
+      Engineering and docking evaluation of L-asparaginase — standard practice in enzyme work, but "standard" isn't "simple": the activity-stability tradeoff is real design. Projects like this are the daily proof of pipeline capability.
+  neoantigen:
+    zh: |-
+      对标 mRNA-4157 工业标准的全流程管线，双通道靶点、de novo binder、pMHC 3D，从 WGS 到 mRNA 设计一气呵成——这是我们在干计算管线上的最高完成度。它的下一步不在技术而在于人：组建团队把它变成事业。
+    en: |-
+      A full-flow pipeline benchmarked against the mRNA-4157 industrial standard: dual-channel targets, de novo binders, pMHC 3D — from WGS to mRNA vaccine design in one breath. This is our highest-completeness dry-computation pipeline. Its next step isn't technical but human: assembling the team to turn it into a venture.
+  early-bio-explorations:
+    zh: |-
+      早期探索的坟场，也是方法论的摇篮——后来的每条管线都能在这些旧目录里找到雏形。价值不在代码在路径：它们证明演化是连续的。Chai-1 转入教学库是这套资产最体面的归宿。
+    en: |-
+      A graveyard of early explorations, and a cradle of methodology — every later pipeline has a prototype in these old directories. The value isn't the code, it's the path: they prove evolution is continuous. Chai-1 moving to the teaching archive is the most dignified end for these assets.
+  cropgenome:
+    zh: |-
+      S2 植物育种的唯一载体，作物基因组 → 标记 → 育种的路在铺。植物线比动物线慢，但育种数字孪生的叙事主体在这里。数据积累的长期性是这个赛道的本性——急不来。
+    en: |-
+      The sole carrier of S2 plant breeding: crop genomics → markers → breeding. The plant line moves slower than the animal line, but the breeding digital-twin narrative lives here. The long horizon of data accumulation is the nature of this track — it cannot be rushed.
+  livestock-breeding:
+    zh: |-
+      育种数字孪生的动物侧落地。相比管线，数字孪生的野心更大——建模整个育种决策循环。模型部分有 TimesFM 等基础撑着，产业数据和合作方是唯一的路障，所以它挂寻求合作。
+    en: |-
+      The animal side of the breeding digital twin. Compared with pipelines, the digital-twin ambition is bigger — modeling the whole breeding decision loop. The model side is backed by TimesFM and friends; industry data and partners are the only roadblock, hence the partnership badge.
+  virtual-cell-contest:
+    zh: |-
+      虚拟细胞竞赛的主战场：23G HPA 数据的 GTA 矩阵建模，今天还在活跃提交。它把《压力汤容器理论》的第五卷思想往计算上砸——理论书和计算工程在这里合流。吃算力吃到挂徽章，痛并快乐着。
+    en: |-
+      The main front of the Virtual Cell Contest: GTA-matrix modeling over 23G of HPA data, actively committing today. It hammers Volume V's pressure-soup vessel theory into computation — where the treatises and the engineering converge. Compute-hungry enough to wear the badge; pain and joy together.
+  virtual-embryo-contest:
+    zh: |-
+      虚拟胚胎的平行线，调研存档就绪、暂缓状态——双子竞赛里它甘当老二。这个姿态是对的：一条主攻一条预备，比两条都半死不活强。
+    en: |-
+      The parallel line for the Virtual Embryo contest: research archive ready, on hold. Of the twin contests it plays second fiddle willingly — one mainline plus one reserve beats two half-alive lines.
+  wangjueju-cn:
+    zh: |-
+      12 语门户、五层范式、GAO、MCP Server——"给自己造的门面"标准拉满，AI 可发现性那一层是全网少有人认真做的东西。问题也是真的：访客数对不起完成度。门面已就位，缺的是让人进门的传播动作。
+    en: |-
+      Twelve languages, five-layer paradigm, GAO, MCP server — the "facade built for ourselves" is maxed out, and the AI-discoverability layer is something few on the internet do seriously. The problem is real too: visitor counts don't match the completeness. The facade stands; what's missing is the outreach that brings people through the door.
+  jueju-portal-apps:
+    zh: |-
+      25 个前端应用原子化拆分 + 统一网关注册发布——这套架构纪律让"加一个站点"变成"加一行配置"。monolith 的坟场里我们反着走，走对了。坏味道在于仓的数量逼近管理极限，需要一轮合并收敛。
+    en: |-
+      25 front-end apps atomically split with unified gateway registration — turning "add a site" into "add one config line". While the industry buries itself in monoliths we walked the other way, and walked it right. The smell: repo count nears the management limit; a consolidation pass is due.
+  portal-development-service:
+    zh: |-
+      为自己造的能力直接变现——五层范式 + 12 语 + GAO 整站开发，服务打包已经想清楚。卖的是方法论不是工时，这个定价逻辑站得住。第一单没落地前，它都只是"理论上可售"。
+    en: |-
+      What we built for ourselves, monetized directly — five-layer paradigm + 12 languages + GAO as a full-site service. The packaging is thought through; you sell methodology, not man-hours, and that pricing logic stands. Until the first order lands, it remains "theoretically sellable".
+  gaokao:
+    zh: |-
+      2991 校 × 458 万录取线的完整产品，三阶段概率融合是真功夫不是套壳。容器化租赁的交付模式（不给源码给加密镜像）是商业化上的一次想对。它卡在最后一公里：销售动作和品牌信任，这两个都不是工程能解决的。
+    en: |-
+      A complete product over 2,991 colleges × 4.58M admission records; three-stage probability fusion is real work, not a wrapper. The container-lease delivery model (encrypted images, no source) was a commercially correct decision. It's stuck on the last mile: sales motion and brand trust — neither is solvable by engineering.
+  liuxueguwen:
+    zh: |-
+      留学咨询 AI，门户迁移后停用。作为产品它验证了"AI 替代咨询顾问"的需求真实性，作为业务它输给了优先级。代码保留着——留学线的需求是周期性的，会回来。
+    en: |-
+      Study-abroad consulting AI, halted after the portal migration. As a product it validated that "AI replacing consultants" is a real demand; as a business it lost to priority. The code stays — study-abroad demand is cyclical; it will come back.
+  xueba:
+    zh: |-
+      留学生工具站，小而稳的现金牛候选。不指望它长大，指望它活着。工具类产品的哲学：每个用户自己会用的那 5% 功能，就够了。
+    en: |-
+      A toolbox site for international students — a small, stable cash-cow candidate. Not expected to grow big, expected to stay alive. Tool-product philosophy: the 5% each user actually uses is enough.
+  llmcertor:
+    zh: |-
+      LLM 证书服务——考什么、怎么考、证书值不值钱，这个产品定义本身就是行业空白。证书的公信力要靠持证人的成功反哺，这是慢变量。产品在等它的时代。
+    en: |-
+      An LLM certification service — what to test, how, and whether the certificate is worth anything: the product definition itself fills an industry blank. Certificate credibility is fed back by its holders' success — a slow variable. The product is waiting for its era.
+  divo-artkit:
+    zh: |-
+      AI 艺术工具，培育状态。艺术是我们离"非理性价值"最近的赛道——工具的边际成本为零，审美的溢价没有上限。缺一个引爆点。
+    en: |-
+      An AI art toolkit, in incubation. Art is our nearest lane to "irrational value" — tool marginal cost is zero, aesthetic premium has no ceiling. Missing one detonation point.
+  open-house-poster:
+    zh: |-
+      海报自动生成，小工具的极简主义：一个场景、一条链路、零运维。它的存在证明"9.9 元也卖"的零边际哲学不是口号。
+    en: |-
+      Automated poster generation — minimalism for small tools: one scenario, one pipeline, zero ops. Its existence proves the "sell it even at ¥9.9" zero-marginal philosophy isn't a slogan.
+  divo-xbbg-api:
+    zh: |-
+      金融数据 API，建设中。金融数据是天然的 API 生意——高频、刚需、按调用计费。数据源合规与更新频率是这类产品的命门，正在过这两关。
+    en: |-
+      A financial market data API, in construction. Financial data is a natural API business — high frequency, rigid demand, usage-based billing. Source compliance and update cadence are this product's lifeline; both hurdles are being cleared.
+  vaccine-prediction:
+    zh: |-
+      疫苗效果预测模型，随 S1 战略停止归档。科学上它做完了能做的，商业上它生错了时间。资产保留——模型和数据都是可复活的种子。
+    en: |-
+      A vaccine-efficacy prediction model, archived with the S1 pivot. Scientifically it did what it could; commercially it was born at the wrong time. Assets retained — models and data are revivable seeds.
+  wangjueju-form:
+    zh: |-
+      表单收集服务，4A 顾问的第二层。小，但它是"需求捕获"这个环节的实体存在——漏斗的最上游。简单的东西做稳定，就是它的全部使命。
+    en: |-
+      The form-collection service, second layer of 4A consulting. Small, but it's the physical presence of "demand capture" — the top of the funnel. Its whole mission: a simple thing, made stable.
+  windows-software-suite:
+    zh: |-
+      Windows 桌面软件线（语音输入等）。桌面软件是被互联网人看扁、但普通用户天天用的战场。这条线的价值在于触达不碰终端用户的我们够不着的人群。
+    en: |-
+      The Windows desktop line (voice input and more). Desktop software is a battlefield internet people look down on yet ordinary users touch daily. This line's value: reaching people our web-native work never touches.
+  gen2ai-articles:
+    zh: |-
+      公网技术叙事的名声通道——脱敏模型和管线源码直接开源可见。写技术叙事我们不怕，怕的是没时间写。它是慢资产：每篇文章都在为"DiVo 真能做"作证。
+    en: |-
+      The reputation channel of public technical narratives — desensitized models and pipeline sources open for inspection. We don't fear writing technical narratives; we fear not having time to. It's a slow asset: every article testifies that DiVo can really do this.
+  ip-registration-service:
+    zh: |-
+      软著/专利注册服务——组件库按需拼装 + 代注册，零库存按单生产。这是把"能造硬通货的人顺手造学术装点品"这句话变成流程的业务。合规是底线，效率是卖点。道德边界要时刻自查：我们卖的是注册服务，不是造假。
+    en: |-
+      Software-copyright and patent registration — component-library assembly plus agency, zero-inventory made-to-order. This is the business that turns "those who forge hard currency make academic ornaments in passing" into a process. Compliance is the floor, efficiency is the pitch. The ethical line needs constant self-checks: we sell registration services, not forgery.
+  divo-en-joy:
+    zh: |-
+      Minecraft 编程学习平台 + 社区——L4 生活层的存在证明。享受创造也是生产力的组成部分，这个认知比服务器本身值钱。社区要养，急不得也停不得。
+    en: |-
+      The Minecraft programming-education platform and community — proof the L4 life layer exists. The insight that enjoying creation is part of productivity is worth more than the server itself. A community must be nurtured — neither rushed nor stopped.
+  music-station:
+    zh: |-
+      Jellyfin 自托管音乐站。它给团队的东西很朴素：一个不收费、不追踪、不推荐的听歌地方。工程上不值一提，生活上是刚需。
+    en: |-
+      A self-hosted Jellyfin music station. What it gives the team is plain: a place to listen with no fees, no tracking, no recommendations. Engineering-wise unremarkable; life-wise, essential.
+  ai4sciences-deepresearcher:
+    zh: |-
+      DeepSeek Harness 路线的深研框架，Cordis 微内核裁剪 25+ 包组后编译全绿——裁剪这一刀既狠又稳。append-only 可审计 session 是研究工具少有的品质。它还在等第一次真实科研任务的检验，生信工具 SDK 落地后就上战场。
+    en: |-
+      A deep-research harness on the DeepSeek Harness line: 25+ package groups trimmed from the Cordis microkernel with compile still green — a cut both ruthless and steady. The append-only auditable session is a quality research tools rarely have. It awaits its first real research mission; once the bio tool SDK lands, it goes to the front.
+  ai4sciences-education:
+    zh: |-
+      教学资源库——收"被生产工具超越但有教学价值"的退役工具，Chai-1 是第一个住户。它的价值判断很清楚：过时的工具不是垃圾，是可以站着死的教材。持续性接收机制建好了，来不来货看退役节奏。
+    en: |-
+      The teaching archive — retired tools superseded in production but still valuable for teaching; Chai-1 is the first resident. The value judgment is clear: an outdated tool isn't garbage, it's a textbook that can die standing. The intake pipeline is built; inflow depends on retirement tempo.

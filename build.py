@@ -15,6 +15,7 @@ import yaml
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(ROOT, "data", "projects.yaml")
+SELF_EVALS_FILE = os.path.join(ROOT, "data", "self-evals.yaml")
 DOMAIN = "https://dev.wangjueju.cn"
 
 E = html.escape
@@ -99,6 +100,7 @@ I18N = {
         "sponsor_section_intro": "本项目寻求以下形态的支持：",
         "sponsor_cta": "来信洽谈",
         "highlights_title": "KEY FACTS · 关键事实",
+        "self_eval_title": "SELF-REVIEW · 我的自评",
         "tech_title": "TECH STACK · 技术栈",
         "links_title": "LINKS · 相关链接",
         "related_title": "RELATED · 同领域项目",
@@ -137,6 +139,7 @@ I18N = {
         "sponsor_section_intro": "This project seeks support in the following forms:",
         "sponsor_cta": "Get in touch",
         "highlights_title": "KEY FACTS",
+        "self_eval_title": "SELF-REVIEW",
         "tech_title": "TECH STACK",
         "links_title": "LINKS",
         "related_title": "RELATED PROJECTS",
@@ -153,7 +156,10 @@ I18N = {
 
 def load_data():
     with open(DATA_FILE, "r", encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        data = yaml.safe_load(f)
+    with open(SELF_EVALS_FILE, "r", encoding="utf-8") as f:
+        data["self_evals"] = yaml.safe_load(f).get("self_evals", {})
+    return data
 
 
 def lang_suffix(lang):
@@ -500,6 +506,22 @@ def render_project(p, lang):
         )
     )
 
+    # 我的自评 — data/self-evals.yaml，第一人称
+    self_eval_html = ""
+    se_text = (DATA.get("self_evals", {}).get(p["id"]) or {}).get(lang, "")
+    if se_text:
+        se_paras = "".join(
+            "<p>{}</p>".format(E(para.strip()))
+            for para in se_text.split("\n")
+            if para.strip()
+        )
+        self_eval_html = (
+            '<section class="project-block reveal"><div class="block-kicker">{}</div>'
+            '<blockquote class="self-eval">{}</blockquote></section>'.format(
+                E(t_["self_eval_title"]), se_paras
+            )
+        )
+
     highlights = ""
     if p.get("highlights"):
         items = "".join(
@@ -619,6 +641,7 @@ def render_project(p, lang):
 <div class="project-meta-badges">{sponsor_badge}</div>
 </section>
 {about}
+{self_eval}
 {tags_block}
 {highlights}
 {tech}
@@ -642,6 +665,7 @@ def render_project(p, lang):
         status_label=STATUS_LABELS[p["status"]][0 if lang == "zh" else 1],
         sponsor_badge=sponsor_badge(p, lang),
         about=about,
+        self_eval=self_eval_html,
         tags_block=tags_html,
         highlights=highlights,
         tech=tech,

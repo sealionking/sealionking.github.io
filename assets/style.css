@@ -313,6 +313,23 @@ a:hover { text-decoration: none; }
   letter-spacing: 0.06em;
 }
 
+/* 我的自评（SELF-REVIEW） */
+.self-eval {
+  margin: 0; padding: 16px 20px;
+  border-left: 3px solid var(--layer-color);
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 0 10px 10px 0;
+  font-size: 15px; color: rgba(255, 255, 255, 0.88); line-height: 1.9;
+  position: relative;
+}
+.self-eval::before {
+  content: '「'; position: absolute; top: 2px; left: 6px;
+  font-family: var(--serif); font-size: 22px; font-weight: 900;
+  color: color-mix(in srgb, var(--layer-color) 55%, transparent);
+}
+.self-eval p { text-align: justify; }
+.self-eval p:last-child::after { content: '」'; font-family: var(--serif); font-weight: 900; }
+
 /* tags chips（可持续扩展标签） */
 .tag-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag-chip {
