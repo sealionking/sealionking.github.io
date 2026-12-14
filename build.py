@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""dev.wangjueju.cn 静态站构建脚本 — 设计语言照搬 wangjueju-pubentry。
+"""dev 开发者档案站构建脚本 — 设计语言照搬 wangjueju-pubentry。
 
-数据单一事实来源: data/projects.yaml（公开安全子集）。
-输出: 根目录 index.html（中文）、en/（英文镜像）、projects/{slug}/、llms.txt、sitemap.xml。
-运行: python3 build.py
+数据单一事实来源: data/projects.yaml + data/self-evals.yaml。
+独立模式（默认）: 输出到本仓根目录，域名 dev.wangjueju.cn。
+合并模式: python3 build.py --base /personhomepage --out <pubentry>/public/personhomepage
+          --domain https://wangjueju.cn —— 生成进 wangjueju-pubentry 静态导出，
+          经 Cloudflare Pages + edge-gateway Worker 以 /personhomepage/ 路径发布。
+运行: python3 build.py [--base /path] [--out DIR] [--domain https://...]
 """
+import argparse
 import html
 import json
 import os
+import shutil
 from datetime import date
 from urllib.parse import quote
 
@@ -16,7 +21,15 @@ import yaml
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(ROOT, "data", "projects.yaml")
 SELF_EVALS_FILE = os.path.join(ROOT, "data", "self-evals.yaml")
+
+BASE = ""        # 合并模式子路径前缀，如 /personhomepage
+OUT_DIR = ROOT   # 输出目录
 DOMAIN = "https://dev.wangjueju.cn"
+
+
+def bx(path):
+    """绝对路径加 base 前缀（合并模式用）。"""
+    return BASE + path
 
 E = html.escape
 
@@ -172,12 +185,22 @@ def t(obj, key, lang):
 
 def page_path(lang, slug=None):
     if lang == "zh":
-        return "/" if slug is None else "/projects/{}/".format(slug)
-    return "/en/" if slug is None else "/en/projects/{}/".format(slug)
+        p = "/" if slug is None else "/projects/{}/".format(slug)
+    else:
+        p = "/en/" if slug is None else "/en/projects/{}/".format(slug)
+    return bx(p)
 
 
 def lang_toggle_href(lang, slug):
     return page_path("en" if lang == "zh" else "zh", slug)
+
+
+def rel_out_path(lang, slug=None):
+    """输出文件的相对路径（去掉 base 前缀，因为 OUT_DIR 已含 base 位置）。"""
+    p = page_path(lang, slug)
+    if BASE and p.startswith(BASE):
+        p = p[len(BASE):]
+    return p
 
 
 def render_page(lang, title, description, body, slug=None, canonical=None):
@@ -189,14 +212,14 @@ def render_page(lang, title, description, body, slug=None, canonical=None):
     nav = (
         '<a class="nav-link" href="{home}#sec-core">{core}</a>'
         '<a class="nav-link" href="{home}#sec-fields">{projects}</a>'
-        '<a class="nav-link" href="/preface.html">{preface}</a>'
-        '<a class="nav-link" href="{main_site}">{main_site_label}</a>'
+        '<a class="nav-link" href="{preface}">{preface_label}</a>'        '<a class="nav-link" href="{main_site}">{main_site_label}</a>'
         '<a class="nav-link" href="{github}">GitHub</a>'
     ).format(
         home=home,
         core=E(t_["nav_core"]),
         projects=E(t_["nav_projects"]),
-        preface=E(t_["nav_preface"]),
+        preface=bx("/preface/"),
+        preface_label=E(t_["nav_preface"]),
         main_site=site["main_site"],
         main_site_label=E(t_["nav_main_site"]),
         github=site["github"],
@@ -213,8 +236,8 @@ def render_page(lang, title, description, body, slug=None, canonical=None):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="{favicon}" type="image/svg+xml">
+<link rel="stylesheet" href="{stylesheet}">
 </head>
 <body class="noise">
 <header class="site-header">
@@ -234,12 +257,12 @@ def render_page(lang, title, description, body, slug=None, canonical=None):
 <div class="footer-links">
 © {year} wangjueju · DiVo Gen²AI — Understanding is All You Need ·
 <a href="https://wangjueju.cn">wangjueju.cn</a> ·
-<a href="/preface.html">{preface_label}</a> ·
+<a href="{preface_path}">{preface_label}</a> ·
 <a href="{github}">GitHub</a>
 </div>
 <p class="footer-note">{footer_note}</p>
 </footer>
-<script src="/assets/script.js"></script>
+<script src="{script}"></script>
 </body>
 </html>
 """.format(
@@ -249,6 +272,10 @@ def render_page(lang, title, description, body, slug=None, canonical=None):
         canon_url=DOMAIN + canon,
         home=home,
         nav=nav,
+        favicon=bx("/assets/favicon.svg"),
+        stylesheet=bx("/assets/style.css"),
+        script=bx("/assets/script.js"),
+        preface_path=bx("/preface/"),
         toggle=lang_toggle_href(lang, slug),
         toggle_lang="en" if lang == "zh" else "zh",
         globe=GLOBE_SVG,
@@ -677,7 +704,7 @@ def render_project(p, lang):
 
 
 def write_file(rel_path, content):
-    path = os.path.join(ROOT, rel_path)
+    path = os.path.join(OUT_DIR, rel_path)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
@@ -702,7 +729,7 @@ def build():
         for p in DATA["projects"]:
             written.append(
                 write_file(
-                    page_path(lang, p["id"]).lstrip("/") + "index.html",
+                    rel_out_path(lang, p["id"]).lstrip("/") + "index.html",
                     render_page(
                         lang,
                         "{} · wangjueju".format(p["name"]),
@@ -724,7 +751,7 @@ def build():
     for l in DATA["layers"]:
         lines.append(
             "- [{}] {}: {}".format(
-                DOMAIN + "/#layer-" + l["id"], t(l, "name", "en"), t(l, "role", "en")
+                DOMAIN + bx("/#layer-" + l["id"]), t(l, "name", "en"), t(l, "role", "en")
             )
         )
     lines.append("")
@@ -761,17 +788,49 @@ def build():
     )
     written.append(write_file("sitemap.xml", sitemap))
 
-    written.append(
-        write_file(
-            "robots.txt",
-            "User-agent: *\nAllow: /\nSitemap: {}/sitemap.xml\n".format(DOMAIN),
+    # 站点根文件（robots / .nojekyll）只在独立模式输出；合并模式下域名归 pubentry 管
+    if not BASE:
+        written.append(
+            write_file(
+                "robots.txt",
+                "User-agent: *\nAllow: /\nSitemap: {}/sitemap.xml\n".format(DOMAIN),
+            )
         )
-    )
-    written.append(write_file(".nojekyll", ""))
+        written.append(write_file(".nojekyll", ""))
 
-    print("OK: {} files written".format(len(written)))
+    # 静态资源 + 总序页复制到输出目录
+    src_assets = os.path.join(ROOT, "assets")
+    dst_assets = os.path.join(OUT_DIR, "assets")
+    if os.path.abspath(src_assets) != os.path.abspath(dst_assets):
+        if os.path.isdir(dst_assets):
+            shutil.rmtree(dst_assets)
+        shutil.copytree(src_assets, dst_assets)
+
+    src_preface = os.path.join(ROOT, "preface.html")
+    if os.path.isfile(src_preface):
+        preface = open(src_preface, encoding="utf-8").read()
+        # 合并模式下站内绝对链接补 base 前缀
+        preface = preface.replace('href="/"', 'href="{}"'.format(bx("/")))
+        # 目录式 URL（preface/index.html）——规避 Worker 补斜杠与 Pages clean-URL 的 308 循环
+        os.makedirs(os.path.join(OUT_DIR, "preface"), exist_ok=True)
+        with open(os.path.join(OUT_DIR, "preface", "index.html"), "w", encoding="utf-8") as f:
+            f.write(preface)
+        written.append("preface/index.html")
+
+    print("OK: {} files written -> {}".format(len(written), OUT_DIR))
+    print("base={} domain={}".format(BASE or "(root)", DOMAIN))
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="dev 开发者档案站构建")
+    ap.add_argument("--base", default="", help="合并模式子路径前缀，如 /personhomepage")
+    ap.add_argument("--out", default=ROOT, help="输出目录（默认本仓根目录）")
+    ap.add_argument("--domain", default="https://dev.wangjueju.cn", help="canonical 域名")
+    args = ap.parse_args()
+
+    BASE = args.base.rstrip("/")
+    OUT_DIR = os.path.abspath(args.out)
+    DOMAIN = args.domain.rstrip("/")
+
     DATA = load_data()
     build()
