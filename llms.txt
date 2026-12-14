@@ -30,6 +30,7 @@
 - [https://dev.wangjueju.cn/en/projects/divo-agent-platform/] Agent 治理平台: An enterprise-grade platform: agent governance + workspace + MCP gateway
 - [https://dev.wangjueju.cn/en/projects/divo-cli/] DiVo 统一控制 CLI: The agent-first unified control CLI — intent search, self-describing schemas, --json, dry-run previews
 - [https://dev.wangjueju.cn/en/projects/divo-external-info-hub/] 外部信息获取 Hub: Reverse-engineered-API-first external information pipelines — structured data even from sites with no public API
+- [https://dev.wangjueju.cn/en/projects/ai4sciences-deepresearcher/] AI4Sciences DeepResearch Harness: A deep-research agent harness after DeepSeek Harness — Cordis microkernel, thinking models, and auditable research sessions
 - [https://dev.wangjueju.cn/en/projects/kill-ai-slop/] Kill AI Slop: De-slopping academic writing — a strong LLM + agent + dedicated cleaning MCP toolchain
 - [https://dev.wangjueju.cn/en/projects/deep-research-matrix/] 深研 Agent 矩阵: One deep-research agent per domain: literature review → experiment design → paper generation, with built-in datasets and databases [SEEKING SPONSOR]
 - [https://dev.wangjueju.cn/en/projects/ecom-agent-system/] 电商自动化 Agent 体系: Full-flow e-commerce automation agents: listing → inquiries → orders → delivery → after-sales
@@ -47,6 +48,7 @@
 - [https://dev.wangjueju.cn/en/projects/asparaginase/] L-天冬酰胺酶工程: Enzyme engineering and molecular docking — L-asparaginase engineering
 - [https://dev.wangjueju.cn/en/projects/neoantigen/] 肿瘤新抗原管线: A full-flow turnkey dry-computation pipeline benchmarked against the Moderna mRNA-4157 Phase III industrial standard [SEEKING SPONSOR]
 - [https://dev.wangjueju.cn/en/projects/early-bio-explorations/] 早期生信探索（归档）: A merged archive of early explorations — old folding, algorithm, and model-optimization works
+- [https://dev.wangjueju.cn/en/projects/ai4sciences-education/] AI for Sciences Education 教学资源库: An archive of AI tools superseded in production but still valuable for teaching (Chai-1 etc., 7.4G on NAS)
 - [https://dev.wangjueju.cn/en/projects/cropgenome/] 作物基因组: The sole carrier of the S2 plant-breeding direction — crop genomics pipelines
 - [https://dev.wangjueju.cn/en/projects/livestock-breeding/] 畜牧育种计算: The S2 animal-breeding carrier — a breeding digital twin [SEEKING SPONSOR]
 - [https://dev.wangjueju.cn/en/projects/virtual-cell-contest/] 虚拟细胞竞赛 VCC2026: The main front of virtual-cell modeling — the GTA matrix over 23G of HPA pressure-vessel data [SEEKING SPONSOR]

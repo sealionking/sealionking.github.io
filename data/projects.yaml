@@ -462,6 +462,29 @@ projects:
     tech_stack: [Python, Fastify, 逆向工程, Playwright]
     sponsor: closed
 
+  - id: ai4sciences-deepresearcher
+    name: AI4Sciences DeepResearch Harness
+    layer: l3-agent
+    field: agents-automation
+    status: development
+    one_liner_zh: 基于 DeepSeek Harness 的深度研究 Agent 框架——Cordis 微内核 + thinking 模型 + 可审计研究过程
+    one_liner_en: A deep-research agent harness after DeepSeek Harness — Cordis microkernel, thinking models, and auditable research sessions
+    description_zh: >-
+      Agent = Model + Harness：GLM-5.2 / Kimi-K3 / Gemini-4.0-Pro 深度思考模型插在精简插件组合之上。
+      一切皆插件的 Cordis 微内核、长程任务的 session log + checkpoint + fork/resume、
+      append-only SessionEvent 全程可审计；配套生信研究工具 SDK（PubMed / NCBI / UniProt / PDB）工单推进中。
+    description_en: >-
+      Agent = Model + Harness: GLM-5.2 / Kimi-K3 / Gemini-4.0-Pro thinking models on top of a trimmed
+      plugin set. An everything-is-a-plugin Cordis microkernel, long-horizon sessions with logs,
+      checkpoints and fork/resume, and an append-only SessionEvent log making the whole research
+      process auditable; a bio-research tool SDK (PubMed / NCBI / UniProt / PDB) is in the works.
+    highlights:
+      - {zh: 裁剪 25+ 包组后编译全绿，tsdown bundle 通过, en: Compile-green after trimming 25+ package groups; tsdown bundle passing}
+      - {zh: deepresearch profile 带 headless runner, en: Deepresearch profile with a headless runner}
+      - {zh: append-only SessionEvent，研究过程完全可追溯, en: Append-only SessionEvent log — fully traceable research}
+    tech_stack: [TypeScript, Cordis 微内核, DeepSeek Harness, GLM-5.2, Kimi-K3]
+    sponsor: closed
+
   - id: kill-ai-slop
     name: Kill AI Slop
     layer: l3-agent
@@ -729,9 +752,29 @@ projects:
     status: archived
     one_liner_zh: 0A1 / 0F / 旧算法与模型优化等早期探索的合并归档
     one_liner_en: A merged archive of early explorations — old folding, algorithm, and model-optimization works
-    description_zh: 早期蛋白质、算法与模型优化探索的合并归档，见证演化路径。
-    description_en: A merged archive of early protein, algorithm, and model-optimization explorations.
+    description_zh: 早期蛋白质、算法与模型优化探索的合并归档；Chai-1 已转入 AI for Sciences Education 教学资源库。
+    description_en: A merged archive of early protein, algorithm, and model-optimization explorations; Chai-1 has moved to the AI for Sciences Education teaching archive.
     tech_stack: [Python]
+    sponsor: closed
+
+  - id: ai4sciences-education
+    name: AI for Sciences Education 教学资源库
+    layer: l4-service
+    field: bio-pipelines
+    status: maintained
+    one_liner_zh: 被生产工具超越但仍有教学价值的 AI 工具归档库（Chai-1 等，NAS 7.4G）
+    one_liner_en: An archive of AI tools superseded in production but still valuable for teaching (Chai-1 etc., 7.4G on NAS)
+    description_zh: >-
+      科学教育资源存档：保留 Chai-1（多分子复合物 3D 结构预测，Apache 2.0）的完整 venv 与权重，
+      归档来源 0Atools-models-optimizing。其性能已被 Boltz-2 / Protenix / BoltzGen 超越，
+      但「一个模型预测一切」的统一框架与 diffusion 范式仍是好教材——持续接收同类退役工具。
+    description_en: >-
+      A science-education resource archive: retains Chai-1 (multi-molecule complex 3D structure
+      prediction, Apache 2.0) with its full venv and weights, absorbed from 0Atools-models-optimizing.
+      Superseded by Boltz-2 / Protenix / BoltzGen in production, yet its unified
+      "one model predicts everything" framework and diffusion paradigm remain excellent teaching
+      material — continuously receiving retired tools of this kind.
+    tech_stack: [Chai-1, NAS 归档]
     sponsor: closed
 
   - id: cropgenome

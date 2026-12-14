@@ -42,18 +42,23 @@ GLOBE_SVG = (
     '<path d="M2 12h20"/></svg>'
 )
 
-TERMINAL_LINES = [
-    "> whoami",
-    "wangjueju — DiVo Gen²AI",
-    "> cat mission.txt",
-    "Understanding is All You Need.",
-    "> ls capability-layers/",
-    "L1 silicon / INFRA / L2 models / L3 agents / L4 services",
-    "> find ~/projects -name '*.done' | wc -l",
-    "58 projects · 10 fields · zh/EN",
+TERMINAL_LINE_TAIL = [
     "INITIALIZING PROFILE ...",
     "ACCESS GRANTED — dev.wangjueju.cn",
 ]
+
+
+def make_terminal_lines(n_projects):
+    return [
+        "> whoami",
+        "wangjueju — DiVo Gen²AI",
+        "> cat mission.txt",
+        "Understanding is All You Need.",
+        "> ls capability-layers/",
+        "L1 silicon / INFRA / L2 models / L3 agents / L4 services",
+        "> find ~/projects -name '*.done' | wc -l",
+        "{} projects · 10 fields · zh/EN".format(n_projects),
+    ] + TERMINAL_LINE_TAIL
 
 I18N = {
     "zh": {
@@ -63,7 +68,7 @@ I18N = {
         "nav_main_site": "主站",
         "home": "首页",
         "portal_title": "开发者档案",
-        "portal_subtitle": "五层能力架构 × 领域 · 58 个项目的完整工作档案",
+        "portal_subtitle": "五层能力架构 × 领域 · {n} 个项目的完整工作档案",
         "fields_kicker": "01 · FIELDS · 十大领域",
         "fields_title": "领域总览",
         "fields_sub": "所有项目按十个领域归档，每个领域标签都链回项目卡片。",
@@ -97,7 +102,7 @@ I18N = {
         "nav_main_site": "Main site",
         "home": "Home",
         "portal_title": "Developer Profile",
-        "portal_subtitle": "Five-layer capability architecture × fields — the complete work archive of 58 projects",
+        "portal_subtitle": "Five-layer capability architecture × fields — the complete work archive of {n} projects",
         "fields_kicker": "01 · FIELDS",
         "fields_title": "Fields Overview",
         "fields_sub": "Every project is archived under one of ten fields.",
@@ -300,7 +305,7 @@ def render_home(lang):
         terminal_title=E(t_["terminal_title"]),
         sysok=E(t_["terminal_sysok"]),
         prompt=E(t_["terminal_prompt"]),
-        terminal_json=json.dumps(TERMINAL_LINES, ensure_ascii=False),
+        terminal_json=json.dumps(make_terminal_lines(len(projects)), ensure_ascii=False),
     )
 
     # ── Portal 主体 ──
@@ -330,7 +335,7 @@ def render_home(lang):
 </section>
 """.format(
         title=E(t_["portal_title"]),
-        subtitle=E(t_["portal_subtitle"]),
+        subtitle=E(t_["portal_subtitle"]).format(n=len(projects)),
         kicker=E(t_["fields_kicker"]),
         fields_title=E(t_["fields_title"]),
         fields_sub=E(t_["fields_sub"]),
