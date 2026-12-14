@@ -63,6 +63,7 @@ layers:
     panel_to: '#040f12'
 
 fields:
+  - {id: writing-thought, name_zh: 写作与思想, name_en: Writing & Thought}
   - {id: chip-eda,        name_zh: 芯片与 EDA,          name_en: Chip & EDA}
   - {id: bio-pipelines,   name_zh: 生物计算管线,       name_en: Bio-computing Pipelines}
   - {id: genomics-breeding, name_zh: 基因组与育种,     name_en: Genomics & Breeding}
@@ -74,10 +75,110 @@ fields:
   - {id: robotics,        name_zh: 机器人与仿真,       name_en: Robotics & Simulation}
   - {id: life-community,  name_zh: 生活与社区,          name_en: Life & Community}
 
+# Understanding is All You Need 六大原创思想丛书——核心重点项目
+# 以 wangjueju-content/data/publications/ 落盘文档为准（2026-06-30 总目录）
+books:
+  - id: fdamage
+    vol_zh: VOL I · 经济与社会
+    vol_en: VOL I · Economy & Society
+    cip: CIP 45.06
+    status_zh: 全书落盘
+    status_en: Complete on disk
+    title_zh: 《F_damage：价格损益因子理论》
+    title_en: "F_damage: The Price Damage-Gain Factor Theory"
+    desc_zh: 理解人与社会及历史——推翻新古典一般均衡假说，挖出超市场损益场与种内结构（Ss）阶级分裂动力学，重构人民币应然汇率与购买力平价。
+    desc_en: Understanding people, society, and history — dismantles the neoclassical general-equilibrium hypothesis, uncovers the extra-market damage-gain field and intraspecies-structure (Ss) class-fission dynamics, and reconstructs the RMB's proper exchange rate and PPP.
+  - id: consciousness
+    vol_zh: VOL II · 意识起源
+    vol_en: VOL II · Origin of Consciousness
+    cip: CIP 42.27
+    status_zh: 全书落盘
+    status_en: Complete on disk
+    title_zh: 《意识之生命能动性的结构进化范式导论》
+    title_en: A Structural-Evolutionary Introduction to the Life Agency of Consciousness
+    desc_zh: 理解人自身想法的起源——存在先于意识，结构先于能动性；阐明物质代谢约束下的能动性分级，击碎纯软件 AI 的意识迷思。
+    desc_en: Understanding the origin of one's own thoughts — existence precedes consciousness, structure precedes agency; a graded theory of agency under metabolic constraint that shatters the pure-software AI consciousness myth.
+  - id: mental-disorders
+    vol_zh: VOL III · 神经病理
+    vol_en: VOL III · Neuropathology
+    cip: CIP 26.15
+    status_zh: 全书落盘
+    status_en: Complete on disk
+    title_zh: 《精神障碍之遗传突变发育代谢及社会环境因素互作原理》
+    title_en: Principles of Gene-Development-Metabolism-Environment Interplay in Mental Disorders
+    desc_zh: 人的神经中枢与心理行为的生理基础——抽空心理玄学安慰，将精神障碍还原为神经线粒体能量代谢衰竭与连接组微环路电磁动力学多尺度级联崩溃。
+    desc_en: The physiological basis of mind and behavior — draining psychological mysticism, mental disorders are reduced to multi-scale cascading collapse of neural mitochondrial energy metabolism and connectome microcircuit electrodynamics.
+  - id: philosophy-of-the-ruled
+    vol_zh: VOL IV · 政治哲学
+    vol_en: VOL IV · Political Philosophy
+    cip: CIP 38.01
+    status_zh: KDP 出版 · V0.6 · 简繁英三语
+    status_en: KDP published · V0.6 · zh/zh-TW/en
+    title_zh: 《被统治者哲学原理》
+    title_en: Principles of the Philosophy of the Ruled
+    desc_zh: 抽干社会契约与圣人治世谎言——确立「社会性即统治性，流传即权力」；孔子的说明书与大禹的刀；建立被统治者博弈公理。
+    desc_en: Draining the lies of social contract and sage rule — establishing that "sociality is rulership, transmission is power"; Confucius's manual and Yu the Great's blade; founding game-theoretic axioms for the ruled.
+  - id: pressure-soup-vessel
+    vol_zh: VOL V · 生命物理本质
+    vol_en: VOL V · Physics of Life
+    cip: CIP 26.11 / 14.05
+    status_zh: KDP 出版 · 简繁
+    status_en: KDP published · zh/zh-TW
+    title_zh: 《生命系统之压力汤容器理论》
+    title_en: The Pressure-Soup Vessel Theory of Living Systems
+    desc_zh: 穿透生命本身——打破还原论死局，从气液受限容器中提炼负熵自组织与相分离；孕育 De Novo PPI 打分算法与虚拟细胞工程。
+    desc_en: Penetrating life itself — breaking the reductionism deadlock, extracting negentropic self-organization and phase separation from gas-liquid confined vessels; the seed of the De Novo PPI scoring algorithm and virtual-cell engineering.
+  - id: four-dim-universe
+    vol_zh: VOL VI · 宇宙空间物理
+    vol_en: VOL VI · Cosmology & Space Physics
+    cip: CIP 40.08 / 27.01
+    status_zh: 完稿落盘 · 简繁 + 附录（旧五维理论归档）
+    status_en: Complete on disk · zh/zh-TW + appendices (legacy 5D theory archived)
+    title_zh: 《四维空间宇宙理论》
+    title_en: The Four-Dimensional Space Universe Theory
+    desc_zh: 剔除暗物质暗能量与光速不变执念——创立黑洞空间外翻平衡假说、三维自循环呼吸系统与四维收缩体/膨胀体林奈分类法。
+    desc_en: Removing the dark matter, dark energy, and light-speed-invariance obsessions — founding the black-hole space-eversion equilibrium hypothesis, the 3D self-circulating breathing system, and a Linnaean taxonomy of 4D contractors/expanders.
+
 # 状态: active 活跃 | development 建设中 | maintained 维护中 | archived 已归档
 # sponsor: open 挂徽章（配 sponsor_kinds + sponsor_note_zh/en）| closed 或缺省不挂
 
 projects:
+  # ---------------- 核心重点 · 写作与思想 ----------------
+  - id: understanding-hexalogy
+    name: Understanding is All You Need 丛书
+    layer: ''
+    field: writing-thought
+    status: active
+    tags: [核心, 原创, KDP 出版]
+    one_liner_zh: 六部原创理论专著——团队最具原创性、脑力投入最重的核心项目，五部已亚马逊 KDP 出版
+    one_liner_en: Six original theoretical monographs — the team's most original and intellectually invested core project; five published on Amazon KDP
+    description_zh: >-
+      「重要的是理解世界，而不是改造世界。」六部小册子、六个层面——经济与社会、意识、神经、政治哲学、生命本质、宇宙物理，
+      构成从群体到个体的理解图谱。作者 AI骑师觉菊 + Grok；人机共创作：人类作者负责核心理论框架、全书结构与逻辑链、
+      关键判断与最终审校，AI 负责文献检索、学术细节与初稿打磨。五部已在亚马逊 KDP 出版，
+      《四维空间宇宙理论》完稿落盘；F_damage 配有英 / 日 / 韩 / 法多语版。著之笔墨皆文章。
+    description_en: >-
+      "What matters is understanding the world, not transforming it." Six booklets across six planes —
+      economy & society, consciousness, neurology, political philosophy, the physics of life, and cosmology —
+      forming an atlas of understanding from the collective down to the individual. By AI Jockey Jueju + Grok;
+      human-AI co-creation: the human author owns the core theoretical framework, book structure, logical
+      chains, key judgments, and final review, while AI handles literature retrieval, academic detail, and
+      draft polishing. Five volumes are published on Amazon KDP, the Four-Dimensional Space Universe Theory
+      is complete on disk, and F_damage ships in English, Japanese, Korean, and French.
+    highlights:
+      - {zh: 六部全书落盘，五部亚马逊 KDP 出版, en: All six volumes on disk; five published on Amazon KDP}
+      - {zh: F_damage 英 / 日 / 韩 / 法多语版本, en: F_damage in EN / JA / KR / FR editions}
+      - {zh: 人机共创作：人类持有核心框架与终审, en: "Human-AI co-creation: the human owns framework and final review"}
+      - {zh: 总序——重要的是理解世界，而不是改造世界, en: "Preface: understand the world, not transform it"}
+    tech_stack: [原创理论写作, Amazon KDP, 多语种出版]
+    links:
+      - {label: 在线阅读（wangjueju.cn/understandingisallyouneed）, url: 'https://wangjueju.cn/understandingisallyouneed'}
+      - {label: 总序（本站）, url: '/preface.html'}
+    sponsor: open
+    sponsor_kinds: [合作 collaboration]
+    sponsor_note_zh: 寻求国际出版、多语种翻译与传播合作。
+    sponsor_note_en: Seeking international publishing, translation, and distribution partnerships.
+
   # ---------------- L1 · 芯片 ----------------
   - id: rvdon
     name: RVDon
@@ -430,20 +531,27 @@ projects:
     one_liner_zh: Agent-First 全域中控 CLI——意图搜索、自描述 Schema、--json、dry-run 预演
     one_liner_en: The agent-first unified control CLI — intent search, self-describing schemas, --json, dry-run previews
     description_zh: >-
-      专为 AI coding agents 设计的算力与边缘总线中控：13 节点拓扑探测、
-      9 台 Instabox 并发调度、480 分钟生命周期管理，值日能力统一收口于此。
-      借鉴 Cloudflare cf CLI 的 Agent-First 哲学，五大原则全量落地。
+      专为 AI coding agents 设计的算力与边缘总线中控（原创工具，借鉴 Cloudflare cf CLI 的 Agent-First 哲学）：
+      13 节点拓扑探测、9 台 Instabox 并发调度、480 分钟生命周期管理、box port / probe / auth / resize
+      全生命周期、Cloudflare 边缘安全直连、Google Drive 存储总线与冷备检查；值日能力统一收口于此——
+      divo duty net（13 节点双路径网络审计）与 divo duty scan（121 repos 健康扫描 / 僵尸检测）。
+      另含 instabox CLI 的零中继改造：SSH 走 Tailscale WireGuard 直连美西（~200ms），exec 响应缩短 80%。
     description_en: >-
-      A compute and edge-bus control CLI designed for AI coding agents: 13-node topology probing,
-      concurrent scheduling across 9 Instabox nodes, and 480-minute lifecycle management —
-      duty/officer duties unified here. Follows the Cloudflare cf CLI agent-first philosophy with
-      all five pillars fully implemented.
+      A compute and edge-bus control CLI designed for AI coding agents (an original tool following the
+      Cloudflare cf CLI agent-first philosophy): 13-node topology probing, concurrent scheduling across
+      9 Instabox nodes, 480-minute lifecycle management, box port / probe / auth / resize lifecycle ops,
+      safe Cloudflare edge direct calls, and the Google Drive storage bus with cold-backup checks.
+      Duty tooling is unified here — divo duty net (13-node dual-path network audit) and divo duty scan
+      (121-repo health scan with zombie detection). Also ships a zero-relay instabox CLI wrapper:
+      SSH rides Tailscale WireGuard straight to US-west (~200ms), exec latency cut by 80%.
     highlights:
       - {zh: divo cli search 意图搜索，零文档阅读, en: "divo cli search intent discovery, zero docs to read"}
       - {zh: divo schema 自描述运行时 Schema, en: divo schema self-describing runtime schemas}
-      - {zh: 全局 --json 机器可读输出, en: Global --json machine-readable output}
-      - {zh: --dry-run 安全预演跨机变更, en: --dry-run safe previews for cross-node changes}
-    tech_stack: [Python, JSON Schema, gh CLI, SSH]
+      - {zh: 全局 --json 机器可读 + --dry-run 安全预演, en: "Global --json output + --dry-run safe previews"}
+      - {zh: 值日工具族——duty net 13 节点审计 / duty scan 121 repos 健康扫描, en: "Duty suite: duty net 13-node audit / duty scan 121-repo health scan"}
+      - {zh: instabox CLI 零中继 wrapper——WireGuard 直连 ~200ms，响应缩短 80%, en: "Zero-relay instabox CLI wrapper: ~200ms WireGuard direct, 80% faster exec"}
+    tech_stack: [Python, JSON Schema, gh CLI, SSH, Tailscale WireGuard]
+    tags: [原创工具, Agent-First]
     sponsor: closed
 
   - id: divo-external-info-hub

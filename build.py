@@ -54,33 +54,47 @@ def make_terminal_lines(n_projects):
         "wangjueju — DiVo Gen²AI",
         "> cat mission.txt",
         "Understanding is All You Need.",
+        "> ls ~/opus/",
+        "understanding-is-all-you-need — 6 vols · KDP",
         "> ls capability-layers/",
         "L1 silicon / INFRA / L2 models / L3 agents / L4 services",
         "> find ~/projects -name '*.done' | wc -l",
-        "{} projects · 10 fields · zh/EN".format(n_projects),
+        "{} projects · 11 fields · zh/EN".format(n_projects),
     ] + TERMINAL_LINE_TAIL
+
+
+LAYER_SHORT = {
+    "l1-chip": "L1",
+    "infra": "INFRA",
+    "l2-model": "L2",
+    "l3-agent": "L3",
+    "l4-service": "L4",
+}
 
 I18N = {
     "zh": {
-        "nav_arch": "五层架构",
-        "nav_fields": "领域",
+        "nav_core": "丛书",
+        "nav_projects": "项目全集",
         "nav_preface": "总序",
         "nav_main_site": "主站",
         "home": "首页",
         "portal_title": "开发者档案",
-        "portal_subtitle": "五层能力架构 × 领域 · {n} 个项目的完整工作档案",
-        "fields_kicker": "01 · FIELDS · 十大领域",
-        "fields_title": "领域总览",
-        "fields_sub": "所有项目按十个领域归档，每个领域标签都链回项目卡片。",
-        "arch_kicker": "02 · CAPABILITY STACK · 五层能力架构",
-        "arch_title": "从芯片到服务的五层能力",
-        "arch_sub": "L1 芯片 → INFRA 基础设施 → L2 模型 → L3 Agent → L4 服务——每层独立成节，层内项目玻璃卡列表。",
-        "arch_quote": "理解先于改造：能力栈的每一层都为理解世界而建。Understanding is All You Need.",
+        "portal_subtitle": "原创思想丛书 × {n} 个项目 · 层级与领域均可作标签检索",
+        "core_kicker": "01 · CORE PROJECT · 最核心项目",
+        "core_title": "Understanding is All You Need",
+        "core_sub": "六部原创思想丛书——团队最具原创性、脑力投入最重的核心项目",
+        "core_quote": "「重要的是理解世界，而不是改造世界。」六部小册子覆盖经济与社会、意识、神经、政治哲学、生命本质、宇宙物理六个层面。人机共创作——人类作者负责核心理论框架、全书结构与逻辑链、关键判断与终审。五部已亚马逊 KDP 出版，F_damage 配有英 / 日 / 韩 / 法多语版。",
+        "core_cta_archive": "丛书项目档案",
+        "core_cta_read": "在线阅读",
+        "fields_kicker": "02 · ALL PROJECTS · 项目全集",
+        "fields_title": "按领域归档",
+        "fields_sub": "全部项目平铺列出，层级（L1 / INFRA / L2 / L3 / L4）作为卡片角标；标签体系可持续扩展。",
         "sponsor_legend": "标注",
         "sponsor_legend2": "的项目欢迎资金 / 算力 / 合作支持——直接来信谈。",
         "status": "状态",
         "field": "领域",
         "layer": "层级",
+        "tags": "标签",
         "sponsor_section_title": "SPONSOR · 赞助与合作",
         "sponsor_section_intro": "本项目寻求以下形态的支持：",
         "sponsor_cta": "来信洽谈",
@@ -94,27 +108,31 @@ I18N = {
         "terminal_title": "DEV PROFILE TERMINAL v1.0",
         "terminal_sysok": "SYS.OK",
         "terminal_prompt": "jueju@dev.wangjueju.cn:~$",
+        "book_read": "阅读",
     },
     "en": {
-        "nav_arch": "5-Layer Stack",
-        "nav_fields": "Fields",
+        "nav_core": "Hexalogy",
+        "nav_projects": "All Projects",
         "nav_preface": "Preface",
         "nav_main_site": "Main site",
         "home": "Home",
         "portal_title": "Developer Profile",
-        "portal_subtitle": "Five-layer capability architecture × fields — the complete work archive of {n} projects",
-        "fields_kicker": "01 · FIELDS",
-        "fields_title": "Fields Overview",
-        "fields_sub": "Every project is archived under one of ten fields.",
-        "arch_kicker": "02 · CAPABILITY STACK · FIVE LAYERS",
-        "arch_title": "From Silicon to Services",
-        "arch_sub": "L1 Chip → INFRA → L2 Models → L3 Agents → L4 Services — each layer is a section with its projects in glass cards.",
-        "arch_quote": "Understanding before transforming: every layer of the stack is built to understand the world.",
+        "portal_subtitle": "Original treatises × {n} projects — layers and fields both work as tags",
+        "core_kicker": "01 · CORE PROJECT",
+        "core_title": "Understanding is All You Need",
+        "core_sub": "Six original treatises — the team's most original and intellectually invested core project",
+        "core_quote": "\"What matters is understanding the world, not transforming it.\" Six booklets span economy & society, consciousness, neurology, political philosophy, the physics of life, and cosmology. Human-AI co-creation — the human author owns the core theoretical framework, book structure, logical chains, key judgments, and final review. Five volumes are published on Amazon KDP; F_damage ships in EN / JA / KR / FR.",
+        "core_cta_archive": "Project archive",
+        "core_cta_read": "Read online",
+        "fields_kicker": "02 · ALL PROJECTS",
+        "fields_title": "By Field",
+        "fields_sub": "Every project laid out flat; the capability layer (L1 / INFRA / L2 / L3 / L4) rides as a corner tag — the tag system is built to grow.",
         "sponsor_legend": "Projects marked",
         "sponsor_legend2": "welcome funding / compute / partnership — get in touch.",
         "status": "Status",
         "field": "Field",
         "layer": "Layer",
+        "tags": "Tags",
         "sponsor_section_title": "SPONSOR · Sponsorship & Partnership",
         "sponsor_section_intro": "This project seeks support in the following forms:",
         "sponsor_cta": "Get in touch",
@@ -128,6 +146,7 @@ I18N = {
         "terminal_title": "DEV PROFILE TERMINAL v1.0",
         "terminal_sysok": "SYS.OK",
         "terminal_prompt": "jueju@dev.wangjueju.cn:~$",
+        "book_read": "Read",
     },
 }
 
@@ -162,15 +181,15 @@ def render_page(lang, title, description, body, slug=None, canonical=None):
     home = "/" if lang == "zh" else "/en/"
     lang_label = "EN" if lang == "zh" else "中"
     nav = (
-        '<a class="nav-link" href="{home}#sec-arch">{arch}</a>'
-        '<a class="nav-link" href="{home}#sec-fields">{fields}</a>'
+        '<a class="nav-link" href="{home}#sec-core">{core}</a>'
+        '<a class="nav-link" href="{home}#sec-fields">{projects}</a>'
         '<a class="nav-link" href="/preface.html">{preface}</a>'
         '<a class="nav-link" href="{main_site}">{main_site_label}</a>'
         '<a class="nav-link" href="{github}">GitHub</a>'
     ).format(
         home=home,
-        arch=E(t_["nav_arch"]),
-        fields=E(t_["nav_fields"]),
+        core=E(t_["nav_core"]),
+        projects=E(t_["nav_projects"]),
         preface=E(t_["nav_preface"]),
         main_site=site["main_site"],
         main_site_label=E(t_["nav_main_site"]),
@@ -268,8 +287,8 @@ def render_home(lang):
     t_ = I18N[lang]
     site = DATA["site"]
     fields = DATA["fields"]
-    layers = DATA["layers"]
     projects = DATA["projects"]
+    books = DATA.get("books", [])
 
     # ── Hero：黑底 Matrix 终端（照搬 founder-hero） ──
     hero = """
@@ -308,119 +327,163 @@ def render_home(lang):
         terminal_json=json.dumps(make_terminal_lines(len(projects)), ensure_ascii=False),
     )
 
-    # ── Portal 主体 ──
+    # ── 01 核心重点：Understanding is All You Need 六部丛书 ──
+    read_url = site.get("main_site", "https://wangjueju.cn") + "/understandingisallyouneed"
+    book_cards = []
+    for b in books:
+        book_cards.append(
+            """
+<a class="book-card reveal" href="{read_url}" rel="noopener">
+<div class="book-top">
+<span class="book-vol">{vol}</span>
+<span class="book-cip">{cip}</span>
+</div>
+<h3 class="book-title">{title}</h3>
+<p class="book-desc">{desc}</p>
+<div class="book-foot">
+<span class="book-status">● {status}</span>
+<span class="book-read">{read} ↗</span>
+</div>
+</a>
+""".format(
+                read_url=read_url,
+                vol=E(t(b, "vol", lang)),
+                cip=E(b["cip"]),
+                title=E(t(b, "title", lang)),
+                desc=E(t(b, "desc", lang)),
+                status=E(t(b, "status", lang)),
+                read=E(t_["book_read"]),
+            )
+        )
+    core_section = """
+<section class="section-panel reveal" id="sec-core" style="--layer-color:#7dd3fc;--panel-from:#091a2e;--panel-to:#050e1a;">
+<p class="section-kicker">{kicker}</p>
+<h2 class="section-title">{title}</h2>
+<p class="section-sub">{sub}</p>
+<blockquote class="section-quote">{quote}</blockquote>
+<div class="book-grid">{books}</div>
+<div class="section-cta">
+<a class="cta-button" href="{archive}">{cta_archive} →</a>
+<a class="cta-button ghost" href="{read_url}" rel="noopener">{cta_read} ↗</a>
+</div>
+</section>
+""".format(
+        kicker=E(t_["core_kicker"]),
+        title=E(t_["core_title"]),
+        sub=E(t_["core_sub"]),
+        quote=E(t_["core_quote"]),
+        books="".join(book_cards),
+        archive=page_path(lang, "understanding-hexalogy"),
+        cta_archive=E(t_["core_cta_archive"]),
+        cta_read=E(t_["core_cta_read"]),
+        read_url=read_url,
+    )
+
+    # ── 02 项目全集：按领域平铺，层级做角标 ──
     counts = {f["id"]: 0 for f in fields}
     for p in projects:
         counts[p["field"]] = counts.get(p["field"], 0) + 1
     chips = "".join(
-        '<span class="field-chip">{name} <span class="chip-count">{n}</span></span>'.format(
-            name=E(t(f, "name", lang)), n=counts[f["id"]]
+        '<a class="field-chip" href="#field-{fid}">{name} <span class="chip-count">{n}</span></a>'.format(
+            fid=f["id"], name=E(t(f, "name", lang)), n=counts[f["id"]]
         )
         for f in fields
         if counts.get(f["id"], 0) > 0
     )
-
-    fields_section = """
-<section id="portal">
-<div class="portal-head reveal">
-<h1>{title}</h1>
-<p>{subtitle}</p>
-</div>
+    fields_overview = """
 <section class="section-panel grid-pattern reveal" id="sec-fields" style="--layer-color:#22d3ee;--panel-from:#0b1e30;--panel-to:#071322;">
 <p class="section-kicker">{kicker}</p>
-<h2 class="section-title">{fields_title}</h2>
-<p class="section-sub">{fields_sub}</p>
+<h2 class="section-title">{title}</h2>
+<p class="section-sub">{sub}</p>
 <div class="field-chips">{chips}</div>
 <p class="sponsor-legend">{legend} <span class="sponsor-badge">◈ {sponsor_label}</span> {legend2}</p>
 </section>
 """.format(
-        title=E(t_["portal_title"]),
-        subtitle=E(t_["portal_subtitle"]).format(n=len(projects)),
         kicker=E(t_["fields_kicker"]),
-        fields_title=E(t_["fields_title"]),
-        fields_sub=E(t_["fields_sub"]),
+        title=E(t_["fields_title"]),
+        sub=E(t_["fields_sub"]),
         chips=chips,
         legend=E(t_["sponsor_legend"]),
         sponsor_label=SPONSOR_LABEL[0 if lang == "zh" else 1],
         legend2=E(t_["sponsor_legend2"]),
     )
 
-    # ── 五层架构 sections ──
-    arch_head = """
-<section class="section-panel reveal" id="sec-arch" style="--layer-color:#f2f6fb;--panel-from:#091a2e;--panel-to:#050e1a;">
-<p class="section-kicker" style="color:#7dd3fc">{kicker}</p>
-<h2 class="section-title">{title}</h2>
-<p class="section-sub">{sub}</p>
-<blockquote class="section-quote">{quote}</blockquote>
-</section>
-""".format(
-        kicker=E(t_["arch_kicker"]),
-        title=E(t_["arch_title"]),
-        sub=E(t_["arch_sub"]),
-        quote=E(t_["arch_quote"]),
-    )
-
-    sections = []
-    for idx, layer in enumerate(layers, start=1):
+    # ── 领域组：标题 + 卡片平铺（层级角标） ──
+    groups = []
+    for f in fields:
+        items = [p for p in projects if p["field"] == f["id"]]
+        if not items:
+            continue
         cards = []
-        for p in projects:
-            if p["layer"] != layer["id"]:
-                continue
+        for p in items:
+            lid = p.get("layer") or ""
+            lobj = layer_obj(lid) if lid else None
+            layer_tag = (
+                '<span class="layer-tag" title="{}">{}</span>'.format(
+                    E(t(lobj, "name", lang)), LAYER_SHORT.get(lid, lid.upper())
+                )
+                if lobj
+                else ""
+            )
             cards.append(
                 """
-<a class="project-card reveal" href="{href}">
+<a class="project-card reveal" style="--layer-color:{lc}" href="{href}">
 <div>
-<div class="card-top"><span class="card-name">{name}</span>{sponsor}</div>
+<div class="card-top"><span class="card-name">{name}</span>{layer_tag}</div>
 <p class="card-one-liner">{one_liner}</p>
 </div>
 <div class="card-meta">
 <span class="field-tag">{field}</span>
 {status}
+{sponsor}
 </div>
 </a>
 """.format(
+                    lc=(lobj or {}).get("color", "#22d3ee"),
                     href=page_path(lang, p["id"]),
                     name=E(p["name"]),
-                    sponsor=sponsor_badge(p, lang),
+                    layer_tag=layer_tag,
                     one_liner=E(t(p, "one_liner", lang)),
-                    field=E(t(field_obj(p["field"]), "name", lang)),
+                    field=E(t(f, "name", lang)),
                     status=status_meta(p, lang),
+                    sponsor=sponsor_badge(p, lang),
                 )
             )
-        sections.append(
+        groups.append(
             """
-<section class="section-panel reveal" id="layer-{id}" style="--layer-color:{color};--panel-from:{pf};--panel-to:{pt};">
-<p class="section-kicker">{kicker}</p>
-<h2 class="section-title">{name}</h2>
-<p class="section-sub">{role}</p>
+<section class="field-group" id="field-{fid}">
+<h2 class="field-heading">{name} <span class="field-count">{n}</span></h2>
 <div class="card-grid">{cards}</div>
 </section>
 """.format(
-                id=layer["id"],
-                color=layer["color"],
-                pf=layer.get("panel_from", "#0b1e30"),
-                pt=layer.get("panel_to", "#071322"),
-                kicker=E(
-                    "0{} · CAPABILITY LAYER".format(idx)
-                    if lang == "en"
-                    else "0{} · 能力层".format(idx)
-                ),
-                name=E(t(layer, "name", lang)),
-                role=E(t(layer, "role", lang)),
+                fid=f["id"],
+                name=E(t(f, "name", lang)),
+                n=len(items),
                 cards="".join(cards),
             )
         )
 
     return (
         hero
-        + '<main class="portal">' + fields_section + arch_head + "".join(sections) + "</main>"
+        + '<main class="portal">'
+        + '<div class="portal-head reveal"><h1>'
+        + E(t_["portal_title"])
+        + "</h1><p>"
+        + E(t_["portal_subtitle"]).format(n=len(projects))
+        + "</p></div>"
+        + core_section
+        + fields_overview
+        + "".join(groups)
+        + "</main>"
     )
 
 
 def render_project(p, lang):
     t_ = I18N[lang]
     site = DATA["site"]
-    layer = layer_obj(p["layer"])
+    lid = p.get("layer") or ""
+    layer = layer_obj(lid) if lid else None
+    layer_color = layer["color"] if layer else "#22d3ee"
     field = field_obj(p["field"])
     home = "/" if lang == "zh" else "/en/"
 
@@ -517,20 +580,46 @@ def render_project(p, lang):
             )
         )
 
+    # 层级可选（纯写作项目无层级）；tags 持续可扩展
+    if layer:
+        crumb_layer = ' › <a href="{home}#field-{fid}">{lname}</a>'.format(
+            home=home, fid=p["field"], lname=E(t(layer, "name", lang))
+        )
+        meta_layer = (
+            '<span class="meta-item"><span class="meta-key">{key}</span>'
+            '<span class="layer-badge">{short}</span></span>'
+        ).format(key=E(t_["layer"]), short=LAYER_SHORT.get(lid, lid.upper()))
+    else:
+        crumb_layer = ""
+        meta_layer = ""
+
+    tags_html = ""
+    if p.get("tags"):
+        chips = "".join(
+            '<span class="tag-chip"># {}</span>'.format(E(x)) for x in p["tags"]
+        )
+        tags_html = (
+            '<section class="project-block reveal"><div class="block-kicker">{}</div>'
+            '<div class="tag-chips">{}</div></section>'.format(
+                E(t_["tags"]), chips
+            )
+        )
+
     body = """
 <main class="portal">
 <section class="project-hero" style="--layer-color:{layer_color}">
-<p class="breadcrumb"><a href="{home}">{home_label}</a> › <a href="{home}#layer-{layer_id}">{layer_name}</a> › {name}</p>
+<p class="breadcrumb"><a href="{home}">{home_label}</a> › <a href="{home}#field-{fid}">{fname}</a>{crumb_layer} › {name}</p>
 <h1>{name}</h1>
 <p class="project-one-liner">{one_liner}</p>
 <div class="project-meta">
 <span class="meta-item"><span class="meta-key">{field_key}</span>{field_name}</span>
-<span class="meta-item"><span class="meta-key">{layer_key}</span><span class="layer-badge">{layer_name}</span></span>
+{meta_layer}
 <span class="meta-item"><span class="meta-key">{status_key}</span>{status_label}</span>
 </div>
 <div class="project-meta-badges">{sponsor_badge}</div>
 </section>
 {about}
+{tags_block}
 {highlights}
 {tech}
 {links}
@@ -538,20 +627,22 @@ def render_project(p, lang):
 {related}
 </main>
 """.format(
-        layer_color=layer["color"],
+        layer_color=layer_color,
         home=home,
         home_label=E(t_["home"]),
-        layer_id=p["layer"],
-        layer_name=E(t(layer, "name", lang)),
+        fid=p["field"],
+        fname=E(t(field, "name", lang)),
+        crumb_layer=crumb_layer,
         name=E(p["name"]),
         one_liner=E(t(p, "one_liner", lang)),
         field_key=E(t_["field"]),
         field_name=E(t(field, "name", lang)),
-        layer_key=E(t_["layer"]),
+        meta_layer=meta_layer,
         status_key=E(t_["status"]),
         status_label=STATUS_LABELS[p["status"]][0 if lang == "zh" else 1],
         sponsor_badge=sponsor_badge(p, lang),
         about=about,
+        tags_block=tags_html,
         highlights=highlights,
         tech=tech,
         links=links,

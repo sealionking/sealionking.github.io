@@ -10,6 +10,7 @@
 - [https://dev.wangjueju.cn/#layer-l4-service] L4 · Services & Products: Dry-computation pipelines, web products, and deliveries — the final outlet of the stack
 
 ## Projects
+- [https://dev.wangjueju.cn/en/projects/understanding-hexalogy/] Understanding is All You Need 丛书: Six original theoretical monographs — the team's most original and intellectually invested core project; five published on Amazon KDP [SEEKING SPONSOR]
 - [https://dev.wangjueju.cn/en/projects/rvdon/] RVDon: A RISC-V domain-specific open node — GPGPU extensions accelerating AlphaFold3 / Protenix Pairformer workloads [SEEKING SPONSOR]
 - [https://dev.wangjueju.cn/en/projects/dna-squarewave-encoding/] 0A4 方波碱基编码: IUPAC bases → square waves → XNOR + POPCOUNT — a matmul-free primitive for genome computing
 - [https://dev.wangjueju.cn/en/projects/baidu-paddle-adaptation/] 百度飞桨生态适配: Adapting the bio-computing stack to Baidu PaddleHelix, Kunlun XPU, and AI Studio
